@@ -1,0 +1,1372 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}[SmallCapsFont={Latin Modern Roman Caps}]
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\usepackage{booktabs,longtable,array,enumitem,microtype,needspace}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftbeforepartskip}{10pt}
+\usepackage{hyperref}
+\usepackage{xurl}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,
+ urlcolor=MidnightBlue,pdftitle={Nonhyperlinear Finite Central Extensions of Residually Finite Groups},
+ pdfsubject={Cohomological obstructions, finite central extensions, and finite approximation},
+ pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Nonhyperlinear finite central extensions}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{notation}[theorem]{Notation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\CE}{\ensuremath{\mathrm{CE}}}
+\newcommand{\QWEP}{\ensuremath{\mathrm{QWEP}}}
+\newcommand{\U}{{\mathcal{U}}}
+\newcommand{\T}{{\mathbb{T}}}
+\newcommand{\Z}{{\mathbb{Z}}}
+\newcommand{\N}{{\mathbb{N}}}
+\newcommand{\R}{{\mathbb{R}}}
+\newcommand{\C}{{\mathbb{C}}}
+\newcommand{\Q}{{\mathbb{Q}}}
+\newcommand{\F}{{\mathbb{F}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\EL}{EL}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\setlist{topsep=5pt,itemsep=3pt,parsep=0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\clubpenalty=10000
+\widowpenalty=10000
+
+
+\title{\LARGE\bfseries Nonhyperlinear Finite Central Extensions\\[3pt]
+of Residually Finite Groups}
+\author{Anonymous}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a finitely generated perfect residually finite group $P$ and a primitive normalized cocycle $c\in Z^2(P,\Z)$ such that for every $\lambda\in\T\setminus\{1\}$ and every finite-index subgroup $P_0\le P$, there is no $\lambda^{c|_{P_0^2}}$-projective unitary representation of $P_0$ in any tracial matrix ultraproduct $\prod_\omega(M_{d_i}(\C),\tr_{d_i})$. Consequently, every finite cyclic central extension $E_n=(\Z/n\Z)\times_{c\bmod n} P$ ($n\ge2$) is finitely generated, weakly sofic, and nonhyperlinear, giving a negative answer to both the sofic and hyperlinear finite-cyclic-kernel questions of Arzhantseva--Berlai--Finn-Sell--Glebsky (including $n=2$). Each central kernel $C_n=\Z/n\Z$ equals both the center and the finite residual of $E_n$, and is annihilated by every homomorphism to a hyperlinear group; all properties persist to finite-index subgroups. Moreover, for any finite set of primes $\Sigma$, restricting to a normal finite-index subgroup $P_\Sigma\le P$ makes the base residually a finite $\ell$-group for every $\ell\in\Sigma$, while $E_{n,\Sigma}\to P_\Sigma$ induces isomorphisms on profinite and pro-$\ell$ completions for every prime $\ell$. The proof combines an integral matrix-trace transfer of a primitive class in $H^3(Q,\Z)$ with a scalar nonextension obstruction driven by spectral-gap internality and dimension-independent normalizer factorization.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords.} Central extensions; hyperlinear groups;
+residual finiteness; group cohomology; tracial matrix ultraproducts;
+twisted group factors; pro-$p$ completions.
+\medskip
+
+\section{Introduction}\label{intro}
+
+We construct finitely generated nonhyperlinear groups whose entire obstruction to hyperlinear approximation is isolated inside a finite cyclic central subgroup $C_n\cong\Z/n\Z$, while the quotient $E_n/C_n$ is residually finite. Every homomorphism from $E_n$ to a hyperlinear group kills $C_n$, whereas finite quotients of $E_n/C_n$ separate all remaining elements. A single integral cocycle $c\in Z^2(P,\Z)$ realizes these extensions uniformly for every $n\ge2$.
+
+In particular, our examples resolve negatively both the sofic and hyperlinear finite-cyclic-kernel permanence questions of Arzhantseva--Berlai--Finn-Sell--Glebsky \cite[Question~4.1]{ABFG19}, including the order-two case, even when the kernel is central and the quotient is residually finite.
+
+The underlying mechanism is a cohomological obstruction to projective matrix representations. Given an exact sequence $1\to H\to\Gamma\to Q\to1$ with $H$ perfect and Kazhdan and $Q$ admitting no nontrivial sofic quotient, a $\sigma$-projective unitary representation of the fibre product $P=\Gamma\times_Q\Gamma$ in a tracial matrix ultraproduct forces the kernel restriction $\sigma_L\in Z^2(H,\T)$ to extend to $\Gamma$ (Theorem~\ref{main:mechanism}). On the algebraic side, a primitive class $[\xi]\in H^3(Q,\Z)$ prevents any nontrivial scalar phase $\lambda^c$ from extending, ruling out projective matrix models without imposing injectivity or a prescribed trace.
+
+\subsection{Main results}
+
+For a countable group $K$ and a normalized cocycle $\sigma\in Z^2(K,\mathbb{T})$, write $(\mathcal{L}_\sigma(K),\tau_\sigma)$ for the twisted group von Neumann algebra. An integral cocycle $c\in Z^2(K,\mathbb{Z})$ is \emph{primitive} if $\langle[c],d\rangle=1$ for some $d\in H_2(K,\Z)$.
+
+Next, we introduce the key construction in this note, that is, an obstruction for a family of residually finite group whose finite central extension to be hyerlinear.
+
+\Needspace{12\baselineskip}
+\begin{maintheorem}
+\label{main:phase}
+There exist a finitely generated perfect residually finite group $P$ and a normalized cocycle $c\in Z^2(P,\Z)$ such that for every finite-index subgroup $P_0\le P$:
+\begin{enumerate}
+\item $P_0$ is ICC and $c|_{P_0\times P_0}$ is primitive.
+\item For every $\lambda\in\T\setminus\{1\}$, $P_0$ admits no $\lambda^{c|_{P_0\times P_0}}$-projective unitary representation in any tracial ultraproduct of full matrix algebras (with no trace or injectivity hypothesis).
+\item For every $\lambda\in\T$, $L_{\lambda^{c|_{P_0\times P_0}}}(P_0)$ is a $\mathrm{II}_1$ factor, and
+\[
+ L_{\lambda^{c|_{P_0\times P_0}}}(P_0)\text{ is Connes embeddable}
+ \quad\Longleftrightarrow\quad
+ L_{\lambda^{c|_{P_0\times P_0}}}(P_0)\text{ is QWEP}
+ \quad\Longleftrightarrow\quad
+ \lambda=1.
+\]
+\end{enumerate}
+\end{maintheorem}
+
+Taking $\lambda=-1$ yields a sign-valued cocycle on a residually finite group whose twisted group $\mathrm{II}_1$ factor is non-QWEP. The integral construction and obstruction are proved in Sections~\ref{core:source-section}--\ref{core:obstruction-section}, and finite-index persistence, ICC, and primitivity in Section~\ref{core:centers-section}. On any hyperlinear base, the trace-free projective formulation and canonical Connes embeddability are equivalent by Lemma~\ref{core:regularization}.
+
+For a group $J$, define its finite residual and $\ell$-residual by
+\[
+ \Res_{\mathrm{fin}}(J):=\bigcap_{\substack{f:J\to F\\ F\text{ finite}}}\ker f,
+ \qquad
+ \Res_\ell(J):=\bigcap_{\substack{f:J\to F\\ F\text{ finite }\ell\text{-group}}}\ker f,
+\]
+and write $\widehat J$ and $\widehat J^{(\ell)}$ for its profinite and pro-$\ell$ completions.
+
+\begin{maintheorem}%[Finite central kernels and prescribed residual primes]
+\label{main:extensions}
+For each finite set $\Sigma$ of primes there exists a normal finite-index subgroup $P_\Sigma\le P$, independent of $n\ge2$ and with $P_\varnothing=P$, such that $\Res_\ell(P_\Sigma)=\{1\}$ for every $\ell\in\Sigma$. Set
+\[
+ E_{n,\Sigma}:=(\Z/n\Z)\times_{c\bmod n} P_\Sigma,
+ \qquad C_n:=(\Z/n\Z)\times\{e\}\le E_{n,\Sigma}.
+\]
+Then $E_{n,\Sigma}$ is finitely generated and weakly sofic, but nonhyperlinear, nonsofic, and non-LEF, and satisfies:
+\begin{enumerate}
+\item Every homomorphism from $E_{n,\Sigma}$ to a hyperlinear group factors uniquely through $E_{n,\Sigma}/C_n=P_\Sigma$.
+\item $Z(E_{n,\Sigma})=\Res_{\mathrm{fin}}(E_{n,\Sigma})=C_n$, and $\Res_\ell(E_{n,\Sigma})=C_n$ for every $\ell\in\Sigma$. Every finite-index subgroup $E_0\le E_{n,\Sigma}$ contains $C_n$, satisfies $Z(E_0)=\Res_{\mathrm{fin}}(E_0)=C_n$, and has every homomorphism to a hyperlinear group factoring uniquely through $E_0/C_n$.
+\item Quotienting by $C_n$ induces isomorphisms
+\[
+ \widehat E_{n,\Sigma}\cong\widehat P_\Sigma,
+ \qquad
+ \widehat E_{n,\Sigma}^{(\ell)}\cong\widehat P_\Sigma^{(\ell)}
+ \quad\text{for every prime }\ell,
+\]
+and identically $\widehat E_0\cong\widehat{E_0/C_n}$ and $\widehat E_0^{(\ell)}\cong\widehat{E_0/C_n}^{(\ell)}$.
+\end{enumerate}
+\end{maintheorem}
+
+Setting $n=p$ and $\Sigma=\{p\}$ (including $p=2$) gives a nonhyperlinear order-$p$ central extension of a group embedding into its pro-$p$ completion, with identical pro-$p$ completion. Theorem~\ref{main:extensions} is proved in Section~\ref{core:residual-section}.
+
+\subsection{The obstruction principle}
+
+\begin{maintheorem}%[Scalar nonextension obstructs matrix representations]
+\label{main:mechanism}
+Let
+\[
+ 1\longrightarrow H\longrightarrow\Gamma\longrightarrow Q\longrightarrow1
+\]
+be an exact sequence of countable groups such that $H$ is perfect with property~$(T)$, and every homomorphism from $Q$ to a sofic group is trivial. Set $P:=\Gamma\times_Q\Gamma$. For $\sigma\in Z^2(P,\T)$, define $\sigma_L\in Z^2(H,\T)$ by $\sigma_L(h,k):=\sigma((h,1),(k,1))$. If
+\[
+ [\sigma_L]\notin\operatorname{im}\bigl(H^2(\Gamma,\T)\longrightarrow H^2(H,\T)\bigr),
+\]
+then $P$ admits no $\sigma$-projective unitary representation in any tracial matrix ultraproduct. In particular, $L_\sigma(P)$ is not Connes embeddable.
+\end{maintheorem}
+
+\noindent\textbf{Strategy of proof.}
+\begin{enumerate}[label=\emph{Step \arabic*.},leftmargin=*]
+\item \emph{Analytic obstruction (Sections~\ref{core:normalizers-section}--\ref{core:obstruction-section}).}
+Suppose $u:P\to\U(\mathcal M)$ is $\sigma$-projective in a tracial matrix ultraproduct $\mathcal M$. Perfection of $H$ forces the left and right copies $l_h=u_{(h,1)}$ and $r_k=u_{(1,k)}$ to commute, so $C:=\{l_h:h\in H\}'\cap\mathcal M$ contains $\{r_k:k\in H\}$. Conjugation $V_h(x)=l_h x l_h^*$ is an honest unitary representation of $H$ on $L^2(\mathcal M)$ with fixed-point space $L^2(C)$. Property~$(T)$ supplies spectral gap, so the Alekseev--Liu--Thom internality theorem \cite[Theorem~B]{ALT26} makes $C$ internal. By Theorem~\ref{core:normalizers}, the automorphism image of $\mathcal N_{\mathcal M}(Z(C))$ embeds into a Hamming ultraproduct of symmetric groups (so every countable subgroup is sofic). The diagonal action $g\mapsto\Ad(u_{(g,g)})|_{Z(C)}$ factors through $Q$, hence is trivial. By quantitative normalizer factorization (Theorem~\ref{core:normalizers}(3)), each $u_{(g,g)}$ splits as $a_g b_g\in\U(C')\U(C)$ with $a_h=l_h$ on $H$. Its multiplication defect $\alpha(g,k):=a_g a_k a_{gk}^*\in\U(Z(C))$ is a cocycle extending $\sigma_L\cdot 1$; composing with a character $\rho:\U(Z(C))\to\T$ fixing $\T 1$ extends $\sigma_L$ to $\Gamma$, a contradiction.
+
+\item \emph{Algebraic construction (Sections~\ref{core:source-section}--\ref{core:transfer-section}).}
+We build a superperfect group $Q$ of type $F_\infty$ with $H_3(Q,\Z)=\Z[v]$ and no nontrivial hyperlinear image (Proposition~\ref{core:Q}), covered by a residually finite Rips group $1\to N\to G\xrightarrow{q}Q\to1$ with $\operatorname{cd}_{\Z}(G)\le2$ (Proposition~\ref{core:rips}). A normalized generator $\xi\in Z^3(Q,\Z)$ with $\langle\xi,v\rangle=1$ pulls back to a coboundary $q^*\xi=\delta b$ on $G$. Transferring $b$ along the integral matrix trace $T_m:C_\bullet(\operatorname{GL}_m(\Z[G]))\to C_\bullet(G)$ (satisfying $q_{\#} T_m=m(\pi_m)_{\#}$ on homogeneous matrices) yields Kazhdan extensions $1\to H_m\to\Gamma_m\xrightarrow{\pi_m}Q\to1$ ($m\ge3$) and cochains $B_m\in C^2(\Gamma_m,\Z)$ with $\delta B_m=m\pi_m^*\xi$. On $\Gamma=\Gamma_3\times_Q\Gamma_5$, setting {\color{red} $B:=2\operatorname{pr}_3^*B_3-\operatorname{pr}_5^*B_5$ removes the rank factor ($2\cdot3-5=1$):}
+\[
+ \delta B=\pi^*\xi,
+ \qquad
+ c\bigl((g_1,g_2),(h_1,h_2)\bigr):=B(g_1,h_1)-B(g_2,h_2)\in Z^2(P,\Z).
+\]
+By cochain descent (Lemma~\ref{core:descent}), extending $[\lambda^{B|_{H^2}}]$ to $\Gamma$ would make $\lambda^\xi$ a coboundary on $Q$, contradicting $\langle\lambda^\xi,v\rangle=\lambda\ne1$.
+
+\item \emph{Persistence, residual primes, and weak soficity (Sections~\ref{core:centers-section}--\ref{core:residual-section}).}
+Group-ring centralizer calculations give $Z(E_0)=C_n$ and ICC on all finite-index subgroups. Finite-coset induction transports projective models from $P_0\le P$ back to $P$, preserving the obstruction and forcing primitivity of $c|_{P_0^2}$. Congruence kernels modulo $\ell$ yield $\Res_\ell(P_\Sigma)=\{1\}$, while Glebsky's extension theorem \cite[Theorem~1.1]{Gle23} ensures weak soficity.
+\end{enumerate}
+
+\subsection{Organization}
+Section~\ref{history} places the results in historical context. Section~\ref{core:preliminaries} sets out approximation and cochain conventions, including regularization of projective models. Sections~\ref{core:source-section} and~\ref{core:transfer-section} construct $Q$, the Rips cover $G$, and the primitive cocycle $c$. Sections~\ref{core:normalizers-section} and~\ref{core:obstruction-section} prove the normalizer estimates and Theorem~\ref{main:mechanism}. Section~\ref{core:centers-section} establishes relative centralizers, ICC, finite-index persistence, and primitivity. Section~\ref{core:characters-section} records Thom's central-character criterion, and Section~\ref{core:residual-section} proves the universal quotient, residual-prime, completion, and weak-soficity statements.
+
+
+\section{Historical background and relation to prior work}\label{history}
+
+\subsection{Finite approximation and central extensions}
+Hyperlinearity originates in Connes' embedding problem \cite{Con76} and was formalized for groups by R\u{a}dulescu \cite{Rad08}; Kirchberg \cite{Kir93} and Ozawa \cite{Oza04} linked Connes embeddability to QWEP. Soficity arose in Gromov \cite{Gro99} and Weiss \cite{Wei00}, and Elek--Szab\'o \cite{ES05} showed that sofic groups are hyperlinear. Although Ji--Natarajan--Vidick--Wright--Yuen \cite{JNVWY20} refuted the general Connes embedding problem, their proof does not produce a nonhyperlinear group.
+
+Non-residually finite central extensions of arithmetic groups go back to Deligne \cite{Del78}, though failure of residual finiteness alone does not obstruct hyperlinearity \cite{Rad08,Tho10}. For a countable central extension $1\to A\to E\to G\to1$ with cocycle $a$, Thom's central-character criterion \cite[Lemma~3.4]{Tho10} (see also \cite[Lemma~2.4]{Dog23}) gives
+\[
+ E\text{ is hyperlinear}
+ \quad\Longleftrightarrow\quad
+ L_{\chi\circ a}(G)\text{ is Connes embeddable for every }\chi\in\widehat A,
+\]
+yielding permanence under central quotients \cite[Remark~3.5]{Tho10}. Section~\ref{core:characters-section} supplies a self-contained proof matched to our trace conventions.
+
+\subsection{Extension permanence and weak soficity}
+Arzhantseva--Berlai--Finn-Sell--Glebsky \cite[Question~4.1]{ABFG19} asked whether a finite cyclic kernel (especially of order two) and a sofic or hyperlinear quotient force the extension to share that property; Theorem~\ref{main:extensions} answers both parts negatively, even with a central kernel and residually finite quotient. By contrast, extensions of a hyperlinear kernel by an amenable quotient remain hyperlinear \cite[Theorem~B and Corollary~1.1]{ABFG19}, semidirect products of a finitely generated residually finite kernel by a sofic quotient remain sofic \cite[Theorem~7]{AG20}, and restricted wreath products preserve approximability \cite[Theorems~4.1 and~5.1]{HR17}. Because nonsplit extensions embed only into unrestricted wreath products, splitting and the roles of kernel and quotient are decisive.
+
+By Glebsky's theorem \cite[Theorem~1.1]{Gle23}, any extension of a residually finite group by a weakly sofic normal subgroup is weakly sofic. Applied to $1\to C_n\to E_{n,\Sigma}\to P_\Sigma\to1$, our groups $E_{n,\Sigma}$ remain weakly sofic (Corollary~\ref{core:weak-sofic}), separating normalized Hilbert--Schmidt/Hamming approximation from approximation by finite groups with arbitrary invariant length functions.
+
+\subsection{Constraints and approximation radicals}
+In permutation approximation, Arzhantseva--P\u{a}unescu established stability of commuting tuples \cite{AP15Commuting} and showed that a prescribed sofic representation of $F_2$ need not extend to $F_2\times\Z$ \cite[Theorems~3.1--3.2]{AP18Constraints}, even though $F_2\times\Z$ is sofic. Here, quantifying over \emph{all} projective unitary models at a fixed nontrivial central phase turns nonextension into an obstruction for the ambient group itself.
+
+Arzhantseva--P\u{a}unescu also introduced approximation radicals and universal quotients for linear soficity, soficity, weak soficity, and hyperlinearity \cite[Section~11.2, Definition~11.9 and Proposition~11.10]{AP17Linear}. Theorem~\ref{core:universal-finite-quotient} computes these radicals explicitly in our examples: both the hyperlinear and sofic radicals equal the central kernel $C_n$.
+
+\subsection{Cohomological and stability obstructions}
+De Chiffre--Glebsky--Lubotzky--Thom \cite{DCGLT20} used cohomological vanishing and unnormalized Frobenius stability ($\|x\|_{\mathrm{Frob}}=\sqrt{d}\,\|x\|_{2,d}$) to obtain non-Frobenius-approximable central extensions of $p$-adic lattices; the $\sqrt{d}$ factor prevents a direct implication for hyperlinearity. Conditional cohomological obstructions to soficity of finite central extensions were established by Gohla--Thom \cite[Theorem~3.13]{GohlaThom2024} and Chapman--Dikstein--Lubotzky \cite[Theorem~1.10]{CDL2024} under stability hypotheses. In normalized Hilbert--Schmidt norm, Dogon \cite{Dog23} and Dogon--Vigdorovich \cite[Theorem~1.3]{DV26} derived nonhyperlinear finite central quotients conditionally from flexible Hilbert--Schmidt stability of {\color{red} property~$(T;\mathrm{FD})$} groups (such as $\mathrm{SL}_2(\Z[1/p])$). Our construction requires no stability hypothesis, while leaving those arithmetic stability problems open.
+
+\subsection{Spectral gap, internality, and normalizers}
+The analytic lineage runs from Kun's expander decomposition \cite{Kun16} and Kun--Thom's almost-automorphism methods \cite{KunThom19} through Alekseev--Thom's centralizer rigidity in universal sofic groups \cite{AT24,ATCentralizers26} and Kun--Thom's nonsofic wreath products and doubles \cite{KunThom26}. Most directly, Thom \cite[Theorems~1.2--1.3]{ThomConditional26} used internality of Kazhdan relative commutants to constrain normalizers in matrix ultraproducts, and Alekseev--Liu--Thom \cite[Theorem~B]{ALT26} proved the required spectral-gap internality theorem. In our projective setting, scalar cocycles vanish under conjugation, making the relative commutant directly amenable to \cite[Theorem~B]{ALT26}.
+
+Our normalizer analysis builds on Popa--Sinclair--Smith \cite{PSS2004}, Popa \cite{Popa2014}, and Alekseev--Thom \cite[Remark~5.8]{AT24}, \cite[Lemma~3.4]{AT2026} (see also \cite{ATQuotients25} for quotient-permanence remarks), extending diagonal-normalizer control to internal centers with unequal atom ranks and supplying a quantitative center-fixing factorization. By comparison, Burton's hyperlinear nonsofic central quotient of a residually finite group \cite{Burton2026} obstructs permutation models while admitting unitary models; indeed, all twists coming from Burton's natural central cover are Connes embeddable (Remark~\ref{core:burton-phases}).
+
+\subsection{Twisted crossed products and harmonic analysis}
+Within the Fourier--Schur transference program for twisted crossed products \cite{NR11,CXY13,CdS15,GP18,XXZ,ZengThesis23,ZengChapter26}, Zeng \cite[Theorem~1.1]{Zeng26} disproved general QWEP permanence for crossed products by residually finite Kazhdan groups and proved for finite trace-preserving actions \cite[Theorem~1.2]{Zeng26}:
+\[
+ M\rtimes_{\alpha,\sigma}G\text{ is QWEP}
+ \quad\Longleftrightarrow\quad
+ M\rtimes_\alpha G\text{ and }L_\sigma(G)\text{ are QWEP}.
+\]
+Theorem~\ref{main:phase} isolates QWEP failure purely in the scalar twist ($M=\C$): a residually finite group $P$ already admits a sign-valued twist with non-QWEP $\mathcal{L}_\sigma(P)$ (and a single integral class fails at every nontrivial phase). In particular, residual finiteness does not guarantee the QWEP hypothesis required in the cocycle-independent completely bounded Fourier multiplier theorem of \cite[Corollary~8.2]{Zeng26} (though our construction does not address the strict multiplier norm gap of \cite[Problem~8.6]{Zeng26}).
+
+Chakraborty--Flores \cite{CF26} defined \emph{cocycle-hyperlinearity} (Connes embeddability of $\mathcal{L}_\sigma(G)$ for every $\sigma\in Z^2(G,\T)$) and established it for groups with amenable normal subgroup and treeable quotient, as well as for $\mathrm{SL}_n(\Z)$, $\mathrm{GL}_n(\Z)$, and $\mathrm{PSL}_n(\Z)$ ($n\ge2$) and their central extensions \cite[Theorems~A--B]{CF26}. Theorem~\ref{main:phase} shows that residual finiteness does not imply cocycle-hyperlinearity, even virtually.
+
+\subsection{Algebraic inputs}
+Our algebraic ingredients are Wise's residually finite Rips construction \cite{Wise03} in its virtually special form \cite{BR15,Bri20}, Ershov--Jaikin-Zapirain's property~$(T)$ theorem for $\EL_m(R)$ \cite{EJZ10}, the simplicity, $F_\infty$, acyclicity, and nonhyperlinearity of binary Brin--Thompson groups \cite{Bri10,FMW13,Li25,FFSS26}, and the chain-level generalized matrix trace \cite[Section~1.2]{Loday98}, \cite[Section~2]{DennisTrace2024}. Combining ranks $3$ and $5$ eliminates the rank multiple from the transfer and feeds directly into the scalar nonextension criterion of Theorem~\ref{main:mechanism}.
+
+
+\section{Conventions and finite approximation}\label{core:preliminaries}
+
+All groups in the algebraic construction are countable and discrete, with trivial action on all coefficient modules unless noted otherwise. Put $\T:=\{z\in\C:|z|=1\}$, and let $C_\bullet(K)$ be the normalized integral bar complex of $K$ (bar symbols $[g_1|\cdots|g_k]$ with any $g_j=e$ vanish). For an additive normalized $2$-cochain $F\in C^2(K,A)$,
+\begin{equation}\label{core:coboundary}
+ (\delta F)(g,h,k)=F(h,k)-F(gh,k)+F(g,hk)-F(g,h).
+\end{equation}
+A normalized cocycle $\sigma\in Z^2(K,\T)$ satisfies $\sigma(g,e)=\sigma(e,g)=1$ and $\sigma(g,h)\sigma(gh,k)=\sigma(h,k)\sigma(g,hk)$. A \emph{$\sigma$-projective representation} in a unital $C^*$-algebra $\mathcal{A}$ is a map $u:K\to\U(\mathcal{A})$ with $u_e=1$ and $u_g u_h=\sigma(g,h)u_{gh}$; neither injectivity nor a trace condition is assumed unless explicitly stated.
+
+Fix a free ultrafilter $\omega$ on $\N$. A \emph{tracial matrix ultraproduct} is
+\[
+ \mathcal M:=\prod_\omega\bigl(M_{d_i}(\C),\tr_{d_i}\bigr),
+ \qquad
+ \tr_d(x):=d^{-1}\Tr(x),
+ \qquad
+ \|x\|_2:=\tau(x^*x)^{1/2},
+\]
+obtained by quotienting $\ell^\infty$-bounded sequences $(x_i)$ by $\{(x_i):\lim_\omega\|x_i\|_2=0\}$, with faithful normal tracial state $\tau([x_i])=\lim_\omega\tr_{d_i}(x_i)$. A von Neumann subalgebra $C\subset\mathcal M$ is \emph{internal} if $C=\prod_\omega C_i$ for unital $*$-subalgebras $C_i\subset M_{d_i}(\C)$. We write $C':=C'\cap\mathcal M$ and denote by $E_C:\mathcal M\to C$ the trace-preserving conditional expectation, extending to the orthogonal projection $L^2(\mathcal M)\to L^2(C)$ \cite[Theorem~9.1.2]{AP}.
+
+A countable group $K$ is:
+\begin{itemize}
+\item \emph{hyperlinear} if there is a homomorphism $u:K\to\U(\mathcal M)$ with $\tau(u_g)=\delta_{g,e}$;
+\item \emph{sofic} if for every finite $F\subset K$ and $\varepsilon>0$ there exist a finite set $X$ and $\phi:K\to\operatorname{Sym}(X)$ with $d_H(\phi(gh),\phi(g)\phi(h))<\varepsilon$ for $g,h\in F$ and $d_H(\phi(g),\id)>1-\varepsilon$ for $g\in F\setminus\{e\}$, where $d_H(\alpha,\beta):=|X|^{-1}|\{x\in X:\alpha(x)\ne\beta(x)\}|$;
+\item \emph{LEF} if every finite subset $F\subset K$ embeds injectively into a finite group preserving all products $gh\in F$ ($g,h\in F$).
+\end{itemize}
+A finite tracial von Neumann algebra $(\mathcal{A},\tau_{\mathcal{A}})$ is \emph{Connes embeddable} if it embeds trace-preservingly into some $\mathcal M$ (equivalently into $R^\omega$ when $\mathcal{A}$ has separable predual).
+
+The next lemma is classical on the basic properties for some fundamental classes  
+
+\begin{lemma}\label{core:approximation-implications}
+Residually finite $\implies$ LEF $\implies$ sofic $\implies$ hyperlinear, and hyperlinearity passes to subgroups.
+\end{lemma}
+\begin{proof}
+For finite $F\subset K$ in a residually finite group, the product of finite quotients separating distinct elements of $F\cup F^2$ gives a finite quotient injective on $F$, proving LEF. For an LEF group, the left regular action of the finite target group yields an exact permutation model on $F$, proving soficity. For permutation matrices $U_\alpha,U_\beta\in M_{|X|}(\C)$,
+\[
+ \|U_\alpha-U_\beta\|_2^2=2d_H(\alpha,\beta),
+ \qquad
+ \tr_{|X|}(U_\alpha)=1-d_H(\alpha,\id)=\frac{|\operatorname{Fix}(\alpha)|}{|X|},
+\]
+so sofic approximations yield a regular-trace representation in a matrix ultraproduct. Restriction gives the subgroup claim.
+\end{proof}
+
+For $\sigma\in Z^2(K,\T)$, define unitaries $u_g\in\mathcal B(\ell^2(K))$ by $u_g\delta_h:=\sigma(g,h)\delta_{gh}$, generating $\mathcal{L}_\sigma(K):=\{u_g:g\in K\}''$ with vector state $\tau_\sigma(x):=\langle x\delta_e,\delta_e\rangle$.
+
+\begin{lemma}\label{core:twisted-trace}
+$\tau_\sigma$ is a faithful normal tracial state on $\mathcal{L}_\sigma(K)$ satisfying $\tau_\sigma(u_g)=\delta_{g,e}$.
+\end{lemma}
+\begin{proof}
+Define right-shift unitaries $r_k\delta_h:=\sigma(h,k)\delta_{hk}$. By the cocycle identity at $(g,h,k)$,
+\[
+ u_g r_k\delta_h=\sigma(h,k)\sigma(g,hk)\delta_{ghk}
+ =\sigma(g,h)\sigma(gh,k)\delta_{ghk}=r_k u_g\delta_h,
+\]
+so $r_k\in \mathcal{L}_\sigma(K)'$. Since $\{r_k\delta_e\}=\{\delta_k\}$ is total, $\delta_e$ is separating, making $\tau_\sigma$ faithful and normal. The cocycle identity at $(g,g^{-1},g)$ gives $\sigma(g,g^{-1})=\sigma(g^{-1},g)$, so $\tau_\sigma(u_g u_h)=\sigma(g,h)\delta_{gh,e}=\sigma(h,g)\delta_{hg,e}=\tau_\sigma(u_h u_g)$. Linearity and strong-$*$ density extend traciality to $L_\sigma(K)$.
+\end{proof}
+
+A finite von Neumann algebra with separable predual is QWEP if and only if it is Connes embeddable with respect to any prescribed faithful normal tracial state \cite[Corollary~6.2]{Oza04}.
+
+\begin{lemma}[Trace completion and permanence]\label{core:trace-completion}
+\leavevmode
+\begin{enumerate}
+\item A trace-preserving unital $*$-homomorphism $\phi:\mathcal A\to B$ from a weakly dense unital $*$-subalgebra $\mathcal A\subset(A,\tau_A)$ into a finite tracial von Neumann algebra $(B,\tau_B)$ extends uniquely to a normal trace-preserving isomorphism $A\xrightarrow{\sim}\phi(\mathcal A)''$.
+\item A finite tracial von Neumann algebra generated by a countable unitary family $\{u_k\}$ is Connes embeddable if and only if every finite list of $*$-word traces in $\{u_k\}$ can be approximated arbitrarily well by unitary matrices.
+\item Connes embeddability is preserved by finite tensor products, finite direct sums with arbitrary positive trace weights, normalized nonzero corners $(pAp,\tau_A(p)^{-1}\tau_A)$, and countably generated von Neumann subalgebras of tracial ultraproducts of Connes embeddable algebras.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Faithfulness of the traces gives $\|b\|=\lim_{r\to\infty}\tau((b^*b)^r)^{1/(2r)}$, so $\phi$ is isometric in both operator norm and $2$-norm. Extending $\phi$ to a unitary $L^2(A)\to L^2(\phi(\mathcal A)'')$ intertwining left multiplication yields the normal isomorphism on bicommutants \cite[Sections~2.3 and 7.1]{AP}.
+
+(2) Any $u=[x_i]\in\U(\mathcal M)$ lifts to coordinate unitaries $u_i$: completing the polar partial isometry of $x_i=v_i|x_i|$ to $u_i\in\U(M_{d_i}(\C))$ satisfies
+\[
+ \|x_i-u_i\|_2=\bigl\||x_i|-1\bigr\|_2\le\bigl\||x_i|^2-1\bigr\|_2=\|x_i^*x_i-1\|_2\xrightarrow[\omega]{}0
+\]
+since $|t-1|\le|t^2-1|$ for $t\ge0$. Thus an embedding yields matrix approximations of all word traces; conversely, diagonalizing over an enumeration of finite tests and applying (1) produces an embedding.
+
+(3) Tensor products place matrix models in separate tensor factors; weighted direct sums repeat diagonal blocks to approximate weights. For a projection $p=[x_i]\in A$ ($x_i=x_i^*$) with $t:=\tau_A(p)>0$, set $p_i:=\mathbf{1}_{[1/2,\infty)}(x_i)$. Because $|\mathbf{1}_{[1/2,\infty)}(s)-s|\le 2|s^2-s|$ on $\R$, $\|p_i-x_i\|_2\le 2\|x_i^2-x_i\|_2\to_\omega 0$, whence $\tr_{d_i}(p_i)\to_\omega t$; compressing to $p_i M_{d_i}(\C)p_i$ with normalized trace gives matrix models for $(pAp,t^{-1}\tau_A)$. For a countably generated subalgebra of $\prod_\omega A_i$, approximate each finite test first in one coordinate $A_i$ and then in matrices, and apply (2).
+\end{proof}
+
+In particular, $K$ is hyperlinear if and only if $(L(K),\tau_K)$ is Connes embeddable.
+
+{\color{red} No need to prove! Just cite!}
+
+\begin{lemma}[Regularizing a projective model]\label{core:regularization}
+Let $K$ be a countable hyperlinear group and $\sigma\in Z^2(K,\T)$ a normalized cocycle. Then $K$ admits a $\sigma$-projective unitary representation in a tracial matrix ultraproduct (without trace or injectivity hypotheses) if and only if $(L_\sigma(K),\tau_\sigma)$ is Connes embeddable.
+\end{lemma}
+\begin{proof}
+An embedding of $L_\sigma(K)$ gives a projective representation via its canonical unitaries. Conversely, exhaust $K$ by finite subsets $F_1\subset F_2\subset\cdots$ containing $e$. Lifting the given projective representation to coordinate unitaries yields, for each $j\ge1$, unitary matrices $A_j(g)\in\U(M_{m_j}(\C))$ ($g\in F_j\cup F_j^2$, $A_j(e)=I_{m_j}$) satisfying
+\[
+ \|A_j(g)A_j(h)-\sigma(g,h)A_j(gh)\|_2<\frac{1}{j}
+ \qquad(g,h\in F_j).
+\]
+Independently, hyperlinearity of $K$ yields unitary matrices $B_j(g)\in\U(M_{n_j}(\C))$ ($B_j(e)=I_{n_j}$) satisfying
+\[
+ \|B_j(g)B_j(h)-B_j(gh)\|_2<\frac{1}{j},
+ \qquad
+ |\tr_{n_j}(B_j(g))|<\frac{1}{j}
+ \qquad(g,h\in F_j,\;g\ne e).
+\]
+Set $W_j(g):=A_j(g)\otimes B_j(g)\in\U(M_{m_j n_j}(\C))$ on $F_j\cup F_j^2$ (and extend arbitrarily outside). Using unitary invariance of $\|\cdot\|_2$ and $\tr(X\otimes Y)=\tr(X)\tr(Y)$, for all $g,h\in F_j$,
+\begin{align*}
+ \|W_j(g)W_j(h)-\sigma(g,h)W_j(gh)\|_2
+ &\le \bigl\|\bigl(A_j(g)A_j(h)-\sigma(g,h)A_j(gh)\bigr)\otimes B_j(g)B_j(h)\bigr\|_2 \\
+ &\quad +\bigl\|\sigma(g,h)A_j(gh)\otimes\bigl(B_j(g)B_j(h)-B_j(gh)\bigr)\bigr\|_2
+ <\frac{2}{j},
+\end{align*}
+and for $g\in F_j\setminus\{e\}$,
+\[
+ |\tr_{m_j n_j}(W_j(g))|=|\tr_{m_j}(A_j(g))|\,|\tr_{n_j}(B_j(g))|<\frac{1}{j}.
+\]
+Passing to $\prod_\omega(M_{m_j n_j}(\C),\tr_{m_j n_j})$ produces unitaries $w_g=[W_j(g)]$ with $w_g w_h=\sigma(g,h)w_{gh}$ and $\tau(w_g)=\delta_{g,e}$; Lemma~\ref{core:trace-completion}(1) embeds $(L_\sigma(K),\tau_\sigma)$.
+\end{proof}
+
+
+\section{A primitive third class and a residually finite cover}\label{core:source-section}
+
+We first build a superperfect group $Q$ with $H_3(Q,\Z)\cong\Z$ and no nontrivial hyperlinear quotient, together with a residually finite Rips cover $G\to Q$ of cohomological dimension at most two.
+
+\begin{proposition}\label{core:Q}
+There exists a countable group $Q$ of type $F_\infty$ such that every homomorphism from $Q$ to a hyperlinear group is trivial and
+\[
+ H_j(Q,\Z)=\begin{cases}\Z,&j\in\{0,3\},\\0,&j\in\{1,2\}\text{ or }j\ge4.\end{cases}
+\]
+Consequently, there exist a normalized cocycle $\xi\in Z^3(Q,\Z)$ and a cycle $v\in Z_3(Q,\Z)$ with $\langle\xi,v\rangle=1$, and for every abelian group $A$, evaluation on $v$ gives an isomorphism $H^3(Q,A)\xrightarrow{\sim}A$.
+\end{proposition}
+\begin{proof}
+For sufficiently large $n\in\N$, let $S:=nV$ be the binary Brin--Thompson group. Then $S$ is simple \cite[Theorem~1]{Bri10}, of type $F_\infty$ \cite{FMW13}, integrally acyclic ($H_j(S,\Z)=0$ for all $j\ge1$, as the binary tensor factors $\Z/(2-1)$ vanish; \cite[Section~6.4, Corollaries~6.8--6.9]{Li25}), and nonhyperlinear \cite[Theorem~1.4 and Appendix~A]{FFSS26}.
+
+Define $u\in S$ acting on the first binary Cantor coordinate $\{0,1\}^{\N}$ by
+\[
+ 00w\longmapsto 0w,\qquad 01w\longmapsto 10w,\qquad 1w\longmapsto 11w.
+\]
+Since $\{00,01,1\}$ and $\{0,10,11\}$ both partition $\{0,1\}^{\N}$, $u\in S$; moreover $u^k(10^\infty)=1^{k+1}0^\infty$, so $u$ has infinite order. Take two copies $S_1,S_2$ of $S$ (with elements $u_1,u_2$), set $V_i:=S_i\times\langle z_i\rangle$ with $\langle z_i\rangle\cong\Z$, and form the amalgam $Q:=V_1*_A V_2$ along $A=\langle x,w\rangle\cong\Z^2$ via
+\[
+ \iota_1(x^a w^b)=u_1^a z_1^b\in V_1,
+ \qquad
+ \iota_2(x^a w^b)=u_2^a z_2^{a+b}\in V_2.
+\]
+Both $\iota_i$ are injective because $u_i$ and $z_i$ have infinite order in direct factors. In $Q$, the amalgamating relations give $z_1=z_2=u_2^{-1}u_1=:z$, so $Q=\langle S_1\cup S_2\rangle$.
+
+For any homomorphism $f:Q\to K$ into a hyperlinear group, simplicity of $S_i$ forces $f|_{S_i}$ to be injective or trivial. Injectivity contradicts hereditary hyperlinearity (Lemma~\ref{core:approximation-implications}), so $f|_{S_1}=f|_{S_2}=1$ and hence $f=1$. In particular, $Q$ has no nontrivial finite quotients and no proper finite-index subgroups.
+
+Taking $BQ$ to be the double mapping cylinder of $T^2=BA\to BV_i$ gives a classifying space with finitely many cells in every dimension (its universal cover is a tree of contractible vertex and edge spaces), so $Q$ is of type $F_\infty$ \cite[Theorem~1B.11 and Example~1B.12]{Hat02}.
+
+By acyclicity of $S_i$ and the K\"unneth formulae, $H_1(V_i,\Z)=\Z[z_i]$ and $H_j(V_i,\Z)=0$ for $j\ge2$. On $H_1$, the Mayer--Vietoris difference map $\partial_1:H_1(A,\Z)\to H_1(V_1,\Z)\oplus H_1(V_2,\Z)$, $\alpha\mapsto(\iota_{1*}\alpha,-\iota_{2*}\alpha)$, has matrix
+\[
+ \begin{pmatrix} 0 & 1 \\ -1 & -1 \end{pmatrix}
+ \qquad(\det=1)
+\]
+in the bases $\{x,w\}$ and $\{z_1,z_2\}$, hence is an isomorphism. In the Mayer--Vietoris sequence
+\[
+H_j(A) \xrightarrow{\;\partial_{j}\;} H_j(V_1)\oplus H_j(V_2)\longrightarrow H_j(Q)\longrightarrow H_{j-1}(A)\xrightarrow{\;\partial_{j-1}\;} H_{j-1}(V_1)\oplus H_{j-1}(V_2),
+\]
+injectivity of $\partial_0$ and bijectivity of $\partial_1$ yield $H_1(Q,\Z)=H_2(Q,\Z)=0$, $H_3(Q,\Z)\xrightarrow{\sim} H_2(A,\Z)\cong\Z$, and $H_j(Q,\Z)=0$ for all $j\ge4$. By the universal coefficient theorem,
+\[
+ 0=\Ext_{\Z}^1(H_2(Q,\Z),A)\longrightarrow H^3(Q,A)\xrightarrow{\;\sim\;}\Hom(H_3(Q,\Z),A)\cong A.
+\]
+Choosing a bar cycle $v\in Z_3(Q,\Z)$ representing a generator of $H_3(Q,\Z)$ and a normalized $\xi\in Z^3(Q,\Z)$ with $\langle\xi,v\rangle=1$ completes the proof.
+\end{proof}
+
+\begin{proposition}%[The Rips cover] 
+\label{core:rips}
+There exists an exact sequence
+\[
+ 1\longrightarrow N\longrightarrow G\xrightarrow{\;q\;} Q\longrightarrow1
+\]
+with $G,N$ finitely generated, $G$ finitely presented, torsion-free, hyperbolic, $\operatorname{cd}_{\Z}(G)\le2$, and $G$ embedding into a finitely generated right-angled Artin group. In particular, $\Res_\ell(G)=\{1\}$ for every prime $\ell$. Moreover,
+\[
+ N\cap G'=N',\qquad q(G')=Q,
+\]
+and every $g\in G\setminus\{1\}$ has an infinite $N$-conjugacy orbit.
+\end{proposition}
+\begin{proof}
+The virtually special small-cancellation Rips construction \cite[Theorem~4.1, Sections~5.2 and~6.3]{BR15}, \cite[Proposition~2.10 and Remark~2.11]{Bri20} yields $1\to K\to J\to Q\to1$ with $K$ finitely generated, $J$ hyperbolic and virtually special, and $\operatorname{cd}_{\Z}(J)\le2$. Pick a finite-index subgroup $G\le J$ embedding in a finitely generated right-angled Artin group, and put $N:=K\cap G$. Since $q(G)\le Q$ has finite index and $Q$ has no proper finite-index subgroups, $q(G)=Q$. Moreover $[K:N]\le[J:G]<\infty$ gives finite generation of $N$, while finite presentation, hyperbolicity, and $\operatorname{cd}_{\Z}(G)\le2$ pass from $J$ to $G$. The right-angled Artin embedding gives torsion-freeness and $\Res_\ell(G)=\{1\}$ for every prime $\ell$ \cite[Theorem~6.1]{Toi13}.
+
+Put $B:=N/N'$. Since $B$ is finitely generated abelian, $\bigcap_{r\ge1}\ker(\Aut(B)\to\Aut(B/rB))=\{1\}$, so $\Aut(B)$ is residually finite. Because $Q$ has no nontrivial finite quotients, the conjugation action $Q\to\Aut(B)$ is trivial, whence $H_0(Q,N/N')=N/N'$. The five-term homology sequence reduces to
+\[
+ 0=H_2(Q,\Z)\longrightarrow N/N'\xrightarrow{\;\sim\;} G/G'\longrightarrow H_1(Q,\Z)=0,
+\]
+giving $N\cap G'=N'$; perfection of $Q$ yields $q(G')=Q$.
+
+Since $Q$ is non-residually finite, $N\ne\{1\}$, and torsion-freeness makes $N$ infinite. In a torsion-free hyperbolic group, $C_G(g)$ is infinite cyclic and malnormal for every $g\in G\setminus\{1\}$ \cite[Lemma~2.4]{Min21}. If $N$ were virtually cyclic, $[N:\langle a\rangle]<\infty$ for some $a\in N\setminus\{1\}$, so normality of $N$ would make $\langle a\rangle\cap g\langle a\rangle g^{-1}$ nontrivial for every $g\in G$; malnormality of $C_G(a)$ would force $G=C_G(a)\cong\Z$, contradicting $q(G)=Q$. Hence $N$ is not virtually cyclic. For any $g\in G\setminus\{1\}$, $C_N(g)=N\cap C_G(g)$ is cyclic, hence of infinite index in $N$, so the $N$-conjugacy orbit of $g$ is infinite.
+\end{proof}
+
+
+\section{Integral transfer and the primitive construction}\label{core:transfer-section}
+
+We transfer the primitive class $[\xi]\in H^3(Q,\Z)$ through homogeneous elementary matrix groups over $\Z[G]$ via the integral chain-level matrix trace (the identity conjugacy component of the Dennis trace \cite[Section~2, (2.3)]{DennisTrace2024}).
+
+\begin{lemma}[Integral matrix trace on bar chains]\label{core:matrix-trace}
+For every $m\ge1$ there is a chain map $T_m:C_\bullet(\operatorname{GL}_m(\Z[G]))\to C_\bullet(G)$. If $\Lambda\le\operatorname{GL}_m(\Z[G])$ consists of $q$-homogeneous matrices—each $U\in\Lambda$ having all nonzero entries supported on a single fiber $q^{-1}(\pi(U))$ of $q:G\to Q$—then in every degree $k\ge0$,
+\begin{equation}\label{core:trace-identity}
+ q_{\#} T_m|_{C_k(\Lambda)}=m\pi_{\#}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $R:=\Z[G]$. Recall the Hochschild boundary on $A^{\otimes(k+1)}$:
+\[
+ b(a_0\otimes\cdots\otimes a_k)
+ =\sum_{j=0}^{k-1}(-1)^j a_0\otimes\cdots\otimes a_j a_{j+1}\otimes\cdots\otimes a_k
+  +(-1)^k a_k a_0\otimes a_1\otimes\cdots\otimes a_{k-1}.
+\]
+Define $T_m:=\Pi_1\circ\Tr_m\circ\iota$ as the composite of three chain maps:
+\begin{enumerate}
+\item $\iota:C_k^{\mathrm{un}}(\operatorname{GL}_m(R))\to M_m(R)^{\otimes(k+1)}$,
+\[
+ \iota([U_1|\cdots|U_k]):=U_0\otimes U_1\otimes\cdots\otimes U_k,
+ \qquad U_0:=(U_1\cdots U_k)^{-1}.
+\]
+The $0$-th face uses $U_0 U_1=(U_2\cdots U_k)^{-1}$, the $k$-th face uses $U_k U_0=(U_1\cdots U_{k-1})^{-1}$, and internal faces multiply adjacent matrices, so $b\circ\iota=\iota\circ\partial$.
+\item The unnormalized generalized matrix trace $\Tr_m:M_m(R)^{\otimes(k+1)}\to R^{\otimes(k+1)}$,
+\[
+ \Tr_m(U_0\otimes\cdots\otimes U_k)
+ :=\sum_{i_0,\dots,i_k=1}^m (U_0)_{i_0 i_1}\otimes(U_1)_{i_1 i_2}\otimes\cdots\otimes(U_k)_{i_k i_0},
+\]
+which commutes with $b$ since each face contracts one index (with cyclic relabeling at the last face).
+\item Projection $\Pi_1:R^{\otimes(k+1)}\to C_k(G)$ onto the identity conjugacy component: on the $\Z$-basis $G^{\otimes(k+1)}$, send $g_0\otimes g_1\otimes\cdots\otimes g_k$ to $[g_1|\cdots|g_k]$ if $g_0 g_1\cdots g_k=1$, and to $0$ otherwise. Internal faces preserve $g_0\cdots g_k$ while the last face conjugates it by $g_k$, so the $1$-component and its complement are subcomplexes; hence $\Pi_1$ is a chain map.
+\end{enumerate}
+If $U_j=I_m$ for some $j\ge1$, every nonzero summand in $\Tr_m(\iota([U_1|\cdots|U_k]))$ has $g_j=1$, so $T_m$ descends to normalized bar chains $C_\bullet(\operatorname{GL}_m(R))$.
+
+For $U_1,\dots,U_k\in\Lambda$, every retained tuple $(g_0,\dots,g_k)$ has $q(g_j)=\pi(U_j)$ ($1\le j\le k$), so $q_{\#}([g_1|\cdots|g_k])=[\pi(U_1)|\cdots|\pi(U_k)]$. Its integer coefficient in $q_{\#} T_m([U_1|\cdots|U_k])$ is the coefficient of $1_G$ in
+\[
+ \sum_{i_0,\dots,i_k=1}^m (U_0)_{i_0 i_1}(U_1)_{i_1 i_2}\cdots(U_k)_{i_k i_0}
+ =\Tr(U_0 U_1\cdots U_k)=\Tr(I_m)=m\cdot 1_G,
+\]
+proving \eqref{core:trace-identity} (including $k=0$, where $\Tr(I_m)=m$).
+\end{proof}
+
+{\color{red}
+\begin{proof}
+Put $R=\mathbb Z[G]$ and work first with unnormalized bar chains.
+Let $T_m=\Pi_e\operatorname{Tr}_m\iota$, where
+\[
+  \iota[U_1|\cdots|U_k]=U_0\otimes U_1\otimes\cdots\otimes U_k,
+  \qquad U_0=(U_1\cdots U_k)^{-1},
+\]
+$\operatorname{Tr}_m$ is the Hochschild multitrace, and $\Pi_e$ sends
+$g_0\otimes\cdots\otimes g_k$ to $[g_1|\cdots|g_k]$ if
+$g_0\cdots g_k=e_G$ and to zero otherwise. The first two maps are
+ the standard finite-rank bar-to-Hochschild construction; the last
+is projection onto the identity component of the cyclic bar complex
+of $G$, identified with its group bar complex. Thus $T_m$ is a chain
+map. If $U_j=I_m$ for some $j\geq 1$, every surviving term has
+$g_j=e_G$. Hence $T_m$ passes to normalized chains.
+
+For $U_1,\ldots,U_k\in\Lambda$, put $y_j=\pi(U_j)$.
+By homogeneity, every term retained by $\Pi_e$ maps under $q_\#$
+to the same unnormalized bar $[y_1|\cdots|y_k]$. The sum of its
+coefficients is the coefficient of $e_G$ obtained by multiplying
+the tensor factors of $\operatorname{Tr}_m(U_0\otimes\cdots\otimes U_k)$.
+By the multitrace formula, their product sum is
+\[
+  \operatorname{tr}(U_0U_1\cdots U_k)
+  =\operatorname{tr}(I_m)=m e_G.
+\]
+Thus $q_\#T_m=m\pi_\#$ on unnormalized chains, and hence on normalized
+chains as well. This includes $k=0$, with $U_0=I_m$.
+\end{proof}
+}
+
+\begin{lemma}[Elementary cochain descent]\label{core:descent}
+Let $1\to H\to J\xrightarrow{\pi}Q\to1$ be exact with $H$ perfect, and let $F\in C^2(J,A)$ and $\theta\in Z^3(Q,A)$ be normalized with $\delta F=\pi^*\theta$. If $[F|_{H\times H}]\in\operatorname{im}\bigl(H^2(J,A)\to H^2(H,A)\bigr)$, then $[\theta]=0$ in $H^3(Q,A)$.
+\end{lemma}
+\begin{proof}
+Subtracting a normalized $2$-cocycle on $J$ extending $[F|_{H^2}]$ and then the coboundary of an extension to $J$ of a $1$-cochain trivializing $F|_{H^2}$, we may assume $F|_{H\times H}=0$ while keeping $\delta F=\pi^*\theta$.
+
+Fix a normalized section $s:Q\to J$, so every $g\in J$ writes uniquely as $g=h s(y)$ ($h\in H$, $y=\pi(g)$). Define a normalized $t\in C^1(J,A)$ by $t(hs(y)):=F(h,s(y))$ (hence $t|_H=0=t\circ s$) and set $F_0:=F+\delta t$, where $(\delta t)(x,z)=t(z)-t(xz)+t(x)$. Then $\delta F_0=\pi^*\theta$, $F_0|_{H^2}=0$, and $F_0(h,s(y))=F(h,s(y))+t(s(y))-t(hs(y))+t(h)=0$. Since $\theta$ is normalized, $(\delta F_0)(x_1,x_2,x_3)=0$ whenever any $x_i\in H$. Evaluating $\delta F_0=0$ sequentially gives:
+\begin{enumerate}
+\item At $(h,k,s(y))$ ($h,k\in H$): $F_0(k,s(y))-F_0(hk,s(y))+F_0(h,ks(y))-F_0(h,k)=0\implies F_0(h,g)=0$ for all $h\in H,\,g\in J$.
+\item At $(h,g,k)$ ($h\in H,\,g,k\in J$): $F_0(g,k)-F_0(hg,k)+F_0(h,gk)-F_0(h,g)=0\implies F_0(hg,k)=F_0(g,k)$, and normality of $H$ gives $F_0(gh,k)=F_0((ghg^{-1})g,k)=F_0(g,k)$.
+\item At $(g,h,k)$ ($g\in J,\,h,k\in H$): $F_0(h,k)-F_0(gh,k)+F_0(g,hk)-F_0(g,h)=0\implies F_0(g,hk)=F_0(g,h)+F_0(g,k)$. Perfection of $H$ forces $\Hom(H,A)=0$, so $F_0(g,h)=0$ for all $g\in J,\,h\in H$.
+\item At $(g,k,h)$ ($g,k\in J,\,h\in H$): $F_0(k,h)-F_0(gk,h)+F_0(g,kh)-F_0(g,k)=0\implies F_0(g,kh)=F_0(g,k)$, and normality gives $F_0(g,hk)=F_0(g,k)$.
+\end{enumerate}
+Hence $F_0$ is bi-$H$-invariant in both variables, so $F_0=\pi^*C$ for a normalized $C\in C^2(Q,A)$. Surjectivity of $\pi$ makes $\pi^*$ injective on cochains, so $\pi^*(\delta C)=\delta F_0=\pi^*\theta$ implies $\delta C=\theta$.
+\end{proof}
+
+\begin{proposition}[Homogeneous Kazhdan extensions]\label{core:homogeneous}
+For the Rips cover $1\to N\to G\xrightarrow{q}Q\to1$ of Proposition~\ref{core:rips} and $m\ge3$, put
+\[
+ H_m:=\EL_m(\Z[N]),\qquad D_m(g):=g I_m,\qquad
+ \Gamma_m:=\langle H_m, D_m(G')\rangle\le\operatorname{GL}_m(\Z[G]).
+\]
+Then homogeneous degree gives an exact sequence
+\[
+ 1\longrightarrow H_m\longrightarrow\Gamma_m\xrightarrow{\;\pi_m\;} Q\longrightarrow1.
+\]
+Here $H_m$ is finitely generated, perfect, and Kazhdan; $\Gamma_m$ is finitely generated, perfect, and residually finite; and every $U\in\Gamma_m$ satisfies $\det\varepsilon(U)=1$ under augmentation $\varepsilon:\Z[G]\to\Z$. Moreover, there exists a normalized $B_m\in C^2(\Gamma_m,\Z)$ satisfying
+\begin{equation}\label{core:Bm}
+ \delta B_m=m\pi_m^*\xi.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set $e_{ij}(r):=I_m+rE_{ij}$ ($i\ne j$, $r\in\Z[N]$). For distinct $i,j,k$ ($m\ge3$), the Steinberg relations
+\[
+ [e_{ik}(r),e_{kj}(s)]=e_{ij}(rs),\qquad e_{ij}(r+s)=e_{ij}(r)e_{ij}(s)
+\]
+give perfection (take $s=1$) and finite generation (as $\Z[N]$ is a finitely generated unital ring). By Ershov--Jaikin-Zapirain \cite[Theorem~1.1 and Section~6.1]{EJZ10}, $H_m=\EL_m(\Z[N])$ has property~$(T)$.
+
+To see $D_m(N')\subset H_m$, define for $a\in\Z[N]^\times$ and $i\ne j$:
+\[
+ w_{ij}(a):=e_{ij}(a)e_{ji}(-a^{-1})e_{ij}(a),\qquad
+ h_{ij}(a):=w_{ij}(a)w_{ij}(-1),
+\]
+acting as $\diag(a,a^{-1})$ on coordinates $(i,j)$ and $1$ elsewhere. For distinct $i,j,k$ and $a,b\in N$, $[h_{ij}(a),h_{ik}(b)]$ is diagonal with sole nonidentity entry $[a,b]$ in slot $i$; multiplying over $i=1,\dots,m$ yields $[a,b]I_m\in H_m$, hence $D_m(N')\subset H_m$.
+
+Normality of $N\trianglelefteq G$ implies $D_m(G')$ normalizes $H_m$, so $\Gamma_m=H_m D_m(G')$. These matrices are $q$-homogeneous with $\pi_m(h D_m(g))=q(g)$. By Proposition~\ref{core:rips}, $q(G')=Q$ and $N\cap G'=N'$, so $\pi_m(hD_m(g))=1\implies g\in N'\implies hD_m(g)\in H_m$, proving exactness. Augmentation maps $e_{ij}(r)\mapsto e_{ij}(\varepsilon(r))\in\operatorname{SL}_m(\Z)$ and $D_m(g)\mapsto I_m$, so $\det\varepsilon(U)=1$.
+
+Finite generation and perfection of $H_m$ and $Q$ pass to $\Gamma_m$. For residual finiteness, any nonzero $r=\sum_{g\in F}n_g g\in\Z[G]$ survives in $(\Z/p\Z)[G/K]$ for a finite quotient $G/K$ injective on $F$ and a prime $p$ not dividing some $n_g$; entrywise reduction separates any nonidentity element of $\operatorname{GL}_m(\Z[G])$.
+
+Finally, $\operatorname{cd}_{\Z}(G)\le2$ implies $H^3(G,\Z)=0$, so $q^*\xi=\delta b$ for some normalized $b\in C^2(G,\Z)$. Putting $B_m:=(T_m^* b)|_{\Gamma_m}$, Lemma~\ref{core:matrix-trace} yields
+\[
+ \delta B_m=T_m^*(\delta b)|_{\Gamma_m}=T_m^*(q^*\xi)|_{\Gamma_m}=(q_{\#} T_m)^*\xi|_{\Gamma_m}=m\pi_m^*\xi. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Primitive polarization]\label{core:polarization}
+Define
+\[
+ \Gamma:=\Gamma_3\times_Q\Gamma_5,\qquad
+ H:=H_3\times H_5,\qquad
+ B:=2\operatorname{pr}_3^*B_3-\operatorname{pr}_5^*B_5\in C^2(\Gamma,\Z).
+\]
+Then $1\to H\to\Gamma\xrightarrow{\pi}Q\to1$ is exact, $H$ is finitely generated, perfect, and Kazhdan, $\Gamma$ is finitely generated, perfect, and residually finite, and $\delta B=\pi^*\xi$. On $P:=\Gamma\times_Q\Gamma$,
+\begin{equation}\label{core:c}
+ c\bigl((g_1,g_2),(h_1,h_2)\bigr):=B(g_1,h_1)-B(g_2,h_2)
+\end{equation}
+defines a normalized cocycle $c\in Z^2(P,\Z)$. The group $P$ is finitely generated, perfect, and residually finite; $c$ vanishes on the diagonal $\{(g,g):g\in\Gamma\}$ and on mixed pairs from $H\times\{1\}$ and $\{1\}\times H$; and its restrictions to $H\times\{1\}$ and $\{1\}\times H$ are $a:=B|_{H^2}$ and $-a$. For every $\lambda\in\T\setminus\{1\}$,
+\begin{equation}\label{core:nonextension}
+ [\lambda^a]\notin\operatorname{im}\bigl(H^2(\Gamma,\T)\longrightarrow H^2(H,\T)\bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Exactness, finite generation, perfection, property~$(T)$, and residual finiteness follow from Proposition~\ref{core:homogeneous} and closure under finite products and subgroups. Since $2\cdot3-5=1$, \eqref{core:Bm} gives $\delta B=\pi^*\xi$. On $P$, both coordinate projections agree in $Q$, so $\delta c=\operatorname{pr}_1^*\pi^*\xi-\operatorname{pr}_2^*\pi^*\xi=0$; normalization yields the stated restrictions and mixed vanishing.
+
+If $[\lambda^a]$ extended to $H^2(\Gamma,\T)$, Lemma~\ref{core:descent} applied multiplicatively to $F=\lambda^B$ and $\theta=\lambda^\xi$ would make $\lambda^\xi$ a coboundary on $Q$, contradicting $\langle\lambda^\xi,v\rangle=\lambda^{\langle\xi,v\rangle}=\lambda\ne1$.
+\end{proof}
+
+\begin{corollary}[Nonextension with arbitrary abelian coefficients]
+\label{core:coefficient-nonextension}
+For any abelian group $A$ and homomorphism $\chi:\Z\to A$ with $\chi(1)\ne0$,
+\[
+ [\chi\circ a]\notin\operatorname{im}\bigl(H^2(\Gamma,A)\longrightarrow H^2(H,A)\bigr),
+ \qquad
+ [\chi\circ c]\notin\operatorname{im}\bigl(H^2(\Gamma^2,A)\longrightarrow H^2(P,A)\bigr).
+\]
+\end{corollary}
+\begin{proof}
+Applying Lemma~\ref{core:descent} to $F=\chi\circ B$ and $\theta=\chi\circ\xi$ yields $\langle\chi\circ\xi,v\rangle=\chi(1)\ne0$, proving the first claim. If $[\chi\circ c]$ extended to $\Gamma^2$, restricting to $\Gamma\times\{1\}$ would extend its restriction on $P\cap(\Gamma\times\{1\})=H\times\{1\}$, contradicting the first claim.
+
+At a single rank $m\ge3$, the same argument for $P_m=\Gamma_m\times_Q\Gamma_m$ and $c_m=\operatorname{pr}_1^*B_m-\operatorname{pr}_2^*B_m$ works whenever $m\chi(1)\ne0$ ($\lambda^m\ne1$ in $\T$); combining ranks $3$ and $5$ removes this divisibility constraint.
+\end{proof}
+
+
+\section{Normalizers of internal matrix algebras}\label{core:normalizers-section}
+
+Coordinate commutant and center formulas for internal subalgebras are standard \cite[Section~1.6]{Popa2014}, \cite[Lemma~2.1]{AT2026}, as is the Hamming-ultraproduct description for internal MASAs \cite[Lemma~3.4]{AT2026}, \cite[Theorem~6.2]{PSS2004}. Here $D=Z(C)$ need not be maximal abelian and its minimal projections may have arbitrary ranks; we establish a weighted matching embedding of $\mathcal N_{\mathcal M}(D)\to\Aut(D)$ and a dimension-independent factorization bound for center-fixing normalizers. All $2$-norms use normalized traces.
+
+\begin{theorem}[Internal normalizers]\label{core:normalizers}
+Let $C=\prod_\omega C_i\subset\mathcal M=\prod_\omega M_{d_i}(\C)$ be internal, and set $D:=Z(C)$. Then:
+\begin{enumerate}
+\item $C'=\prod_\omega C_i'$ and $D=\prod_\omega Z(C_i)$.
+\item The image of $\mathcal N_{\mathcal M}(D)\to\Aut(D)$ embeds into the Hamming ultraproduct $\prod_\omega(S_{d_i},d_H)$; in particular, every countable subgroup of this image is sofic.
+\item Every $u\in\mathcal N_{\mathcal M}(C)$ fixing $D$ pointwise factors as $u=ab$ with $a\in\U(C)$ and $b\in\U(C')$.
+\end{enumerate}
+Quantitatively, for any unital $*$-subalgebra $C_0\subset M_d(\C)$ and $u\in\U(Z(C_0)')$, setting
+\[
+ \delta(u,C_0):=\sup_{v\in\U(C_0)}\|uvu^*-E_{C_0}(uvu^*)\|_2,
+\]
+there exist $a\in\U(C_0)$ and $b\in\U(C_0')$ such that
+\begin{equation}\label{core:normalizer-estimate}
+ \|u-ab\|_2\le\sqrt{8}\,\delta(u,C_0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{Step 1: Coordinatewise commutants.}{\color{red} this part can be cited as standard black box from the paper of popa and the paper of thom, simplified this step}
+For $x_i\in M_{d_i}(\C)$, Haar averaging over the compact group $\U(C_i)$ gives $E_{C_i'}(x_i)=\int_{\U(C_i)} v x_i v^*\,dv$, so
+\[
+ \|x_i-E_{C_i'}(x_i)\|_2\le\sup_{v\in\U(C_i)}\|x_i-vx_iv^*\|_2.
+\]
+If $x=[x_i]\in C'$ and the right-hand side did not tend to $0$ along $\omega$, coordinate near-maximizers $v_i\in\U(C_i)$ would produce $v=[v_i]\in\U(C)$ not commuting with $x$. Thus $x=[E_{C_i'}(x_i)]\in\prod_\omega C_i'$; the converse is immediate. Averaging inside $C_i$ yields $D=\prod_\omega Z(C_i)$. Hence conditional expectations act coordinatewise, and polar decomposition in finite-dimensional blocks lifts every unitary of $C$, $C'$, or $D$ to coordinate unitaries.
+
+\emph{Step 2: Weighted matching of central blocks.}
+We prove (/) for any internal abelian algebra $D=\prod_\omega D_i$. Write the minimal projections of $D_i$ as $p_{i,s}$ with ranks $r_{i,s}$ and weights $w_{i,s}:=r_{i,s}/d_i$, and fix an orthonormal basis of $\C^{d_i}$ labelled $(s,k)$ ($1\le k\le r_{i,s}$) spanning $p_{i,s}\C^{d_i}$. Given $u=[U_i]\in\mathcal N_{\mathcal M}(D)$ ($U_i\in\U(M_{d_i}(\C))$), put
+\[
+ \alpha_i:=\sup_{v\in\U(D_i)}\|U_ivU_i^*-E_{D_i}(U_ivU_i^*)\|_2,
+ \qquad
+ \beta_i:=\sup_{v\in\U(D_i)}\|U_i^*vU_i-E_{D_i}(U_i^*vU_i)\|_2,
+\]
+both vanishing along $\omega$ by near-maximizers. Suppress $i$ temporarily and put $m_{ts}:=\tr(p_t U p_s U^*)\ge0$, so $\sum_s m_{ts}=w_t$ and $\sum_t m_{ts}=w_s$. For independent uniform signs $\varepsilon_s\in\{\pm1\}$, $v_\varepsilon:=\sum_s\varepsilon_s p_s\in\U(D_i)$ satisfies
+\[
+ E_{D_i}(U v_\varepsilon U^*)=\sum_t\left(\sum_s\varepsilon_s\frac{m_{ts}}{w_t}\right)p_t.
+\]
+Orthogonality of $E_{D_i}$ and averaging over $\varepsilon$ yield
+\begin{equation}\label{core:matching-deficits}
+ R:=1-\sum_{t,s}\frac{m_{ts}^2}{w_t}
+ =\mathbb{E}_\varepsilon\|Uv_\varepsilon U^*-E_{D_i}(Uv_\varepsilon U^*)\|_2^2\le\alpha_i^2,
+ \qquad
+ S:=1-\sum_{t,s}\frac{m_{ts}^2}{w_s}\le\beta_i^2.
+\end{equation}
+With fixed tie-breaking, choose $s(t)$ maximizing $m_{ts}$ in row $t$ and $t(s)$ maximizing $m_{ts}$ in column $s$. Since $\sum_s m_{ts}^2/w_t\le m_{t,s(t)}$, we have $\sum_t(w_t-m_{t,s(t)})\le R$ and $\sum_s(w_s-m_{t(s),s})\le S$. The mutually chosen pairs $\mathcal F:=\{(t,s):s=s(t),\,t=t(s)\}$ form a partial bijection carrying mass $\sum_{(t,s)\in\mathcal F}m_{ts}\ge 1-R-S$. Since $m_{ts}\le\min(w_t,w_s)$,
+\[
+ \frac{1}{d_i}\sum_{(t,s)\in\mathcal F}\min(r_{i,t},r_{i,s})\ge 1-R-S.
+\]
+Define a permutation matrix $\Pi_i$ mapping $(s,k)\mapsto(t,k)$ for $(t,s)\in\mathcal F$, $1\le k\le\min(r_{i,t},r_{i,s})$, and extending bijectively on the remaining basis vectors; at most a fraction $R+S$ of basis vectors change their second label $k$.
+
+Put $V_i:=\Pi_i^*U_i$. For $(t,s)\in\mathcal F$, let $q_{ts}\le p_t$ project onto the first $\min(r_t,r_s)$ basis vectors of $p_t$. Then $q_{ts}\le\Pi_i p_s\Pi_i^*$ and $\tr(p_t-q_{ts})=w_t-\min(w_t,w_s)\le w_t-m_{ts}$, whence
+\[
+ \tr(p_s V_i p_s V_i^*)=\tr(\Pi_i p_s\Pi_i^* U_i p_s U_i^*)
+ \ge\tr(q_{ts} U_i p_s U_i^*)
+ \ge m_{ts}-(w_t-m_{ts}).
+\]
+Summing over $(t,s)\in\mathcal F$ gives
+\[
+ \|E_{D_i'}(V_i)\|_2^2=\sum_s\tr(p_s V_i p_s V_i^*)
+ \ge\sum_{(t,s)\in\mathcal F} m_{ts}-\sum_t(w_t-m_{t,s(t)})\ge 1-2R-S.
+\]
+Completing the polar partial isometry of the contraction $X_i:=E_{D_i'}(V_i)$ to $b_i\in\U(D_i')$ and using $|X_i|\ge X_i^*X_i$ gives
+\[
+ \|V_i-b_i\|_2^2=2-2\tr|X_i|\le 2\bigl(1-\|X_i\|_2^2\bigr)\le 2(2R+S)\xrightarrow[\omega]{}0.
+\]
+Hence $u=[\Pi_i][b_i]$ with $[b_i]\in\U(D')$, so $\Ad([\Pi_i])|_D=\Ad(u)|_D$.
+
+\emph{Step 3: Uniqueness and soficity.}
+Let $\mathcal P\le\prod_\omega(S_{d_i},d_H)$ be the subgroup of permutations preserving the second label $k$ outside an $o_\omega(1)$ fraction (closed under products since the exceptional set of $\Pi'\Pi$ lies in that of $\Pi$ union $\Pi^{-1}$ of that of $\Pi'$). By Step~2, $\Ad|_D:\mathcal P\cap\mathcal N_{\mathcal M}(D)\to\Ad(\mathcal N_{\mathcal M}(D))|_D$ is surjective. If $[\Pi_i]\in\mathcal P$ fixes $D$, then $\sup_{v\in\U(D_i)}\|\Pi_i v\Pi_i^*-v\|_2\to_\omega 0$; averaging over random signs $v_\varepsilon=\sum_s\varepsilon_s p_s$ gives
+\[
+ \mathbb{E}_\varepsilon\|\Pi_i v_\varepsilon\Pi_i^*-v_\varepsilon\|_2^2
+ =2\cdot\frac{|\{(s,k):\text{first label of }\Pi_i(s,k)\ne s\}|}{d_i}\xrightarrow[\omega]{}0.
+\]
+Since the second label is already preserved asymptotically, $d_H(\Pi_i,\id)\to_\omega 0$, proving injectivity and embedding $\Ad(\mathcal N_{\mathcal M}(D))|_D$ into $\prod_\omega(S_{d_i},d_H)$.
+
+Every countable subgroup $\Lambda\le\prod_\omega(S_{d_i},d_H)$ is sofic: on a finite $F\subset\Lambda$, set $\eta:=\min_{g\in F\setminus\{1\}} d_H(g,1)>0$. Taking $r$-fold Cartesian powers $\pi_i^{\times r}\in S_{d_i^r}$ scales multiplication errors by at most $r$ while driving separation to $d_H(\pi_i^{\times r},\id)=1-(1-d_H(\pi_i,\id))^r\ge 1-(1-\eta/2)^r$; choosing $r$ large and then a suitable index $i$ satisfies any finite sofic test.
+
+\emph{Step 4: Single tensor block.}
+Take $C_0=M_k(\C)\otimes I_l\subset M_{kl}(\C)$ and $U\in\U(M_{kl}(\C))$. Write its Schmidt decomposition in orthonormal bases $\{A_j\}\subset M_k(\C)$ and $\{B_j\}\subset M_l(\C)$ (for $\tr_k,\tr_l$):
+\[
+ U=\sum_j t_j A_j\otimes B_j,\qquad t_j\ge0,\qquad \sum_j t_j^2=1.
+\]
+For $v\in\U(k)$, $E_{C_0}(U(v\otimes I_l)U^*)=\Phi(v)\otimes I_l$ with $\Phi(v):=\sum_j t_j^2 A_j v A_j^*$. Using $\int_{\U(k)} v^* X v\,dv=\tr_k(X)I_k$ and orthonormality of $\{A_j\}$,
+\begin{equation}\label{core:schmidt-average}
+ \int_{\U(k)}\|\Phi(v)\|_2^2\,dv
+ =\sum_{i,j} t_i^2 t_j^2|\tr_k(A_i^*A_j)|^2
+ =\sum_j t_j^4.
+\end{equation}
+Let $t:=\max_j t_j$ be attained at $Q:=A\otimes B$. Then $\|Q\|_2=1$, $\|U-Q\|_2^2=2-2t$, and $t=\tr_{kl}(U^*Q)\le\|U\|\|Q\|_1=\|A\|_1\|B\|_1$. Completing the polar parts of $A,B$ to $a\in\U(k)$, $b\in\U(l)$ gives $\|Q-a\otimes b\|_2^2=2-2\|A\|_1\|B\|_1\le 2-2t$. By the triangle inequality and $\sum_j t_j^4\le t^2\le t$,
+\begin{equation}\label{core:schmidt-distance}
+ \|U-a\otimes b\|_2^2\le 8(1-t)\le 8\left(1-\sum_j t_j^4\right).
+\end{equation}
+
+\emph{Step 5: Block assembly.}
+Up to unitary conjugacy, $C_0=\bigoplus_s(M_{k_s}(\C)\otimes I_{l_s})$ with weights $w_s:=k_s l_s/d$, and any $u\in\U(Z(C_0)')$ is block diagonal: $u=\bigoplus_s U_s$. Averaging over $\U(C_0)=\prod_s\U(k_s)$ via \eqref{core:schmidt-average} yields
+\[
+ \sum_s w_s\left(1-\sum_j t_{j,s}^4\right)
+ =\int_{\U(C_0)}\|uvu^*-E_{C_0}(uvu^*)\|_2^2\,dv
+ \le\delta(u,C_0)^2.
+\]
+Setting $a:=\bigoplus_s(a_s\otimes I_{l_s})\in\U(C_0)$ and $b:=\bigoplus_s(I_{k_s}\otimes b_s)\in\U(C_0')$, summing \eqref{core:schmidt-distance} with weights $w_s$ yields \eqref{core:normalizer-estimate}.
+
+Finally, if $u\in\mathcal N_{\mathcal M}(C)$ fixes $D$, Step~1 lifts $u=[U_i]$ with $U_i\in\U(Z(C_i)')$, and $u\in\mathcal N_{\mathcal M}(C)$ forces $\delta(U_i,C_i)\to_\omega 0$. Applying \eqref{core:normalizer-estimate} coordinatewise proves (3).
+\end{proof}
+
+
+\section{Spectral gap and the scalar-extension obstruction}\label{core:obstruction-section}
+
+\begin{proposition}[Internal commutants force scalar extension]\label{core:scalar-extension}
+Let $1\to H\to\Gamma\to Q\to1$ be exact with $H$ perfect and every homomorphism from $Q$ to a sofic group trivial. Set $P:=\Gamma\times_Q\Gamma$, let $\sigma\in Z^2(P,\T)$, and suppose $u:P\to\U(\mathcal M)$ is a $\sigma$-projective representation such that
+\[
+ C:=\{u_{(h,1)}:h\in H\}'\cap\mathcal M
+\]
+is internal. Then $\sigma_L(h,k):=\sigma((h,1),(k,1))$ extends to a normalized cocycle in $Z^2(\Gamma,\T)$.
+\end{proposition}
+\begin{proof}
+Set $l_h:=u_{(h,1)}$, $r_k:=u_{(1,k)}$, and $d_g:=u_{(g,g)}$. Because $(h,1)$ and $(1,k)$ commute in $P$,
+\[
+ [l_h,r_k]=l_h r_k l_h^* r_k^*=\sigma\bigl((h,1),(1,k)\bigr)\,\overline{\sigma\bigl((1,k),(h,1)\bigr)}\,1\in\T 1.
+\]
+For fixed $k\in H$, centrality of $[l_h,r_k]$ and cancellation of scalar factors in $l_{h_1}l_{h_2}=\sigma_L(h_1,h_2)l_{h_1 h_2}$ give
+\[
+ [l_{h_1 h_2},r_k]=[l_{h_1}l_{h_2},r_k]=l_{h_1}[l_{h_2},r_k]l_{h_1}^*[l_{h_1},r_k]=[l_{h_1},r_k][l_{h_2},r_k].
+\]
+Thus $h\mapsto[l_h,r_k]$ is a character of $H$, hence trivial by perfection; therefore $r_k\in C$ and $l_h\in C'$.
+
+For $g\in\Gamma$ and $h\in H$, $d_g l_h d_g^*\in\T l_{ghg^{-1}}$, so $d_g\in\mathcal N_{\mathcal M}(C)\subset\mathcal N_{\mathcal M}(D)$ where $D:=Z(C)$. Since scalar cocycles cancel under $\Ad$, $\Phi:g\mapsto\Ad(d_g)|_D$ is a homomorphism $\Gamma\to\Aut(D)$. For $h\in H$, $d_h\in\T l_h r_h\subset\U(C'C)\subset D'$, so $H\le\ker\Phi$ and $\Phi$ factors through $Q$. By Theorem~\ref{core:normalizers}(2), $\Phi(Q)$ is countable and sofic, hence trivial.
+
+Every $d_g$ therefore normalizes $C$ and fixes $D$ pointwise. By Theorem~\ref{core:normalizers}(3), factor $d_g=a_g b_g$ with $a_g\in\U(C')$ and $b_g\in\U(C)$, choosing $a_e=b_e=1$ and, for $h\in H$, $a_h:=l_h$ and $b_h:=l_h^* d_h\in\U(C)$. Putting $t(g,k):=\sigma((g,g),(k,k))$,
+\[
+ \alpha(g,k):=a_g a_k a_{gk}^*=t(g,k)\,b_{gk} b_k^* b_g^*\in\U(C'\cap C)=\U(D).
+\]
+Since $a_g\in C'$ commutes with $D$, associativity $(a_g a_k)a_j=a_g(a_k a_j)$ yields
+\[
+ \alpha(g,k)\alpha(gk,j)=\alpha(k,j)\alpha(g,kj),
+ \qquad
+ \alpha(h,k)=l_h l_k l_{hk}^*=\sigma_L(h,k)1\quad(h,k\in H).
+\]
+By divisibility of $\T$ and Zorn's lemma, the identity character $\T 1\to\T$ extends to an abstract homomorphism $\rho:\U(D)\to\T$ (outside a maximal domain $M$, map $x$ to $1$ if $\langle x\rangle\cap M=\{1\}$, or to an $r$-th root of $\rho(x^r)$ if $r\ge1$ is minimal with $x^r\in M$). Then $\rho\circ\alpha\in Z^2(\Gamma,\T)$ extends $\sigma_L$.
+\end{proof}
+
+\begin{theorem}[Spectral-gap internality, Alekseev--Liu--Thom {\cite[Theorem~B]{ALT26}}]\label{core:ALT}
+Let $u_1,\dots,u_h\in\U(\mathcal M)$ and $C:=\{u_1,\dots,u_h\}'\cap\mathcal M$. If there exists $\kappa\in(0,1)$ such that
+\begin{equation}\label{core:gap}
+ \frac{1}{4h}\sum_{j=1}^h\|[u_j,x]\|_2^2\ge\kappa\|x-E_C(x)\|_2^2
+ \qquad\forall\,x\in\mathcal M,
+\end{equation}
+then $C$ is internal.
+\end{theorem}
+
+\begin{theorem}[Kazhdan scalar obstruction]\label{core:kazhdan-obstruction}
+In Proposition~\ref{core:scalar-extension}, assume additionally that $H$ has property~$(T)$. If $[\sigma_L]\notin\operatorname{im}\bigl(H^2(\Gamma,\T)\to H^2(H,\T)\bigr)$, then $P$ admits no $\sigma$-projective unitary representation in any tracial matrix ultraproduct. In particular, $L_\sigma(P)$ is not Connes embeddable.
+\end{theorem}
+\begin{proof}
+Suppose $u:P\to\U(\mathcal M)$ is $\sigma$-projective, and set $l_h:=u_{(h,1)}$. Because scalar cocycles cancel under conjugation, $V_h(x):=l_h x l_h^*$ is an honest unitary representation of $H$ on $L^2(\mathcal M)$. Let $\mathcal H_0:=L^2(\mathcal M)^{V(H)}$; clearly $L^2(C)\subset\mathcal H_0$. Conversely, for $x\in\mathcal M$, the unique vector $\eta$ of minimal $2$-norm in $\overline{\operatorname{conv}}\{V_h(x):h\in H\}$ is $V(H)$-invariant, satisfies $\langle\eta,\zeta\rangle=\langle x,\zeta\rangle$ for all $\zeta\in\mathcal H_0$ (hence is the orthogonal projection of $x$ onto $\mathcal H_0$), and lies in the $2$-norm-closed operator-norm ball of radius $\|x\|$ (any weak-$*$ cluster point agrees with the $L^2$-limit on pairings $\tau(b^*\cdot)$), so $\eta\in\mathcal M\cap\mathcal H_0=C$. By density of $\mathcal M\subset L^2(\mathcal M)$, the projection onto $\mathcal H_0$ is $E_C$.
+
+Let $(S,\varepsilon)$ be a finite Kazhdan pair for $H$, and put $K:=\langle S\rangle$. Since $\delta_K\in\ell^2(H/K)$ is $S$-invariant, property~$(T)$ produces a nonzero $H$-invariant vector in $\ell^2(H/K)$, forcing $[H:K]<\infty$. Adjoining finitely many coset representatives yields a finite generating Kazhdan set $\{s_1,\dots,s_h\}$ with constant $\varepsilon>0$. For every $x\in\mathcal M$, $x-E_C(x)\perp\mathcal H_0$, so
+\[
+ \sum_{j=1}^h\|[l_{s_j},x]\|_2^2
+ =\sum_{j=1}^h\|V_{s_j}(x-E_C(x))-(x-E_C(x))\|_2^2
+ \ge\varepsilon^2\|x-E_C(x)\|_2^2.
+\]
+Hence \eqref{core:gap} holds for $u_j=l_{s_j}$ with any $\kappa\in(0,\min(1,\varepsilon^2/(4h)))$. Since $\{s_j\}$ generates $H$, $\{l_{s_j}\}'\cap\mathcal M=C$, so Theorem~\ref{core:ALT} makes $C$ internal and Proposition~\ref{core:scalar-extension} extends $\sigma_L$ to $\Gamma$, a contradiction. A Connes embedding of $L_\sigma(P)$ would furnish such a representation on its canonical generators.
+\end{proof}
+
+\begin{theorem}[The primitive obstruction at every phase]\label{core:primitive}
+For the finitely generated perfect residually finite group $P$ and normalized cocycle $c\in Z^2(P,\Z)$ of Proposition~\ref{core:polarization}:
+\begin{enumerate}
+\item For every $\lambda\in\T\setminus\{1\}$, $P$ admits no $\lambda^c$-projective representation in any tracial matrix ultraproduct, and $L_{\lambda^c}(P)$ is neither Connes embeddable nor QWEP. At $\lambda=1$, $L(P)$ is Connes embeddable.
+\item For every integer $n\ge2$, $E_n:=(\Z/n\Z)\times_{c\bmod n} P$ is finitely generated, nonhyperlinear, nonsofic, and non-LEF.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Combine \eqref{core:nonextension} with Theorem~\ref{core:kazhdan-obstruction}, Lemma~\ref{core:twisted-trace}, and \cite[Corollary~6.2]{Oza04}; at $\lambda=1$, residual finiteness of $P$ gives hyperlinearity (Lemma~\ref{core:approximation-implications}).
+
+(2) Let $z:=(1,e)\in E_n$, $\zeta_n:=e^{2\pi i/n}$, and define central orthogonal projections in $L(E_n)$ by
+\[
+ f_j:=\frac{1}{n}\sum_{a=0}^{n-1}\zeta_n^{-ja}\lambda_{E_n}(z)^a
+ \qquad(0\le j<n).
+\]
+Then $\sum_{j=0}^{n-1}f_j=1$, $\tau_{E_n}(f_j)=1/n$, and $\lambda_{E_n}(z)f_j=\zeta_n^j f_j$. The corner unitaries $v_g:=f_j\lambda_{E_n}(0,g)$ generate $f_j L(E_n)$ and satisfy $v_g v_h=\zeta_n^{jc(g,h)}v_{gh}$ and $n\tau_{E_n}(v_g)=\delta_{g,e}$. Lemma~\ref{core:trace-completion}(1) identifies
+\begin{equation}\label{core:finite-character-corner}
+ \bigl(f_j L(E_n),\,n\tau_{E_n}\bigr)\cong\bigl(L_{\zeta_n^{jc}}(P),\,\tau_{\zeta_n^{jc}}\bigr).
+\end{equation}
+If $E_n$ were hyperlinear, Lemma~\ref{core:trace-completion}(3) would make $f_j L(E_n)$ Connes embeddable, contradicting (1) for any $1\le j<n$. Finite generation follows from that of $P$ and $\Z/n\Z$, and Lemma~\ref{core:approximation-implications} gives nonsoficity and non-LEF.
+\end{proof}
+
+\begin{remark}
+Taking $n=2$ yields a sign-valued cocycle $(-1)^c\in Z^2(P,\{\pm1\})$ on a finitely generated residually finite group whose twisted group von Neumann algebra is non-QWEP.
+\end{remark}
+
+
+\section{Exact centers and finite-index persistence}\label{core:centers-section}
+
+\begin{lemma}[Group-ring centralizers]\label{core:ring-centralizer}
+Suppose every $g\in G\setminus\{1\}$ has an infinite $N$-conjugacy orbit. Let $m\ge3$ be odd, and let $\Lambda\le\operatorname{GL}_m(\Z[G])$ contain $H_m=\EL_m(\Z[N])$ with $\det\varepsilon(U)=1$ for all $U\in\Lambda$. Then $C_\Lambda(H_0)=\{1\}$ for every finite-index subgroup $H_0\le H_m$, and hence $C_\Lambda(\Lambda_0)=\{1\}$ for every finite-index $\Lambda_0\le\Lambda$.
+\end{lemma}
+\begin{proof}
+Let $X\in C_\Lambda(H_0)$. For each $n\in N$ and $i\ne j$, pick $r\ge1$ with $e_{ij}(n)^r=I_m+rnE_{ij}\in H_0$. Commutation yields $r(X nE_{ij}-nE_{ij}X)=0$; since $M_m(\Z[G])$ is additively torsion-free, $XnE_{ij}=nE_{ij}X$. Setting $n=1$ across all $i\ne j$ forces $X=uI_m$ ($u\in\Z[G]$); the remaining relations give $un=nu$ for all $n\in N$. Thus $\supp(u)$ is a finite $N$-conjugacy invariant subset of $G$, forcing $\supp(u)\subset\{1\}$, i.e., $u\in\Z$. Invertibility yields $u=\pm1$, and $1=\det\varepsilon(uI_m)=u^m$ with $m$ odd forces $u=1$. For finite-index $\Lambda_0\le\Lambda$, apply this to $H_0:=\Lambda_0\cap H_m$.
+\end{proof}
+
+\begin{proposition}[Relative centralizers]\label{core:relative-centralizer}
+For $1\to H\to\Gamma\to Q\to1$ and $P=\Gamma\times_Q\Gamma$, set $K:=H\times H\le P$. Then
+\[
+ C_\Gamma(H_0)=\{1\},\qquad C_P(K_0)=\{1\}
+\]
+for all finite-index $H_0\le H$ and $K_0\le K$. Consequently, every finite-index subgroup of $\Gamma$ or $P$ is centerless, and for any central extension $1\to A\to E\to P\to1$ and finite-index $E_0\le E$,
+\begin{equation}\label{core:extension-centers}
+ Z(E_0)=A\cap E_0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The projections of $H_0\le H_3\times H_5$ onto $H_3$ and $H_5$ have finite index, so Lemma~\ref{core:ring-centralizer} ($m=3,5$ odd) kills both coordinates of $C_\Gamma(H_0)$. The same projection argument on $K_0\le H\times H$ yields $C_P(K_0)=\{1\}$. Intersecting a finite-index subgroup of $\Gamma$ (resp.\ $P$) with $H$ (resp.\ $K$) proves it is centerless. For finite-index $E_0\le E$, its image in $P$ has finite index and is centerless, so $Z(E_0)\subset A\cap E_0$; the reverse inclusion holds since $A$ is central.
+\end{proof}
+
+\begin{corollary}[ICC bases and twisted $\mathrm{II}_1$ factors]\label{core:icc}
+Every finite-index subgroup $P_0\le P$ is ICC, and for every normalized $\sigma\in Z^2(P_0,\T)$, $L_\sigma(P_0)$ is a $\mathrm{II}_1$ factor.
+\end{corollary}
+\begin{proof}
+If $x\in P_0$ has a finite $P_0$-conjugacy class, then $[P:C_{P_0}(x)]=[P:P_0][P_0:C_{P_0}(x)]<\infty$, so $C_{P_0}(x)\cap K$ has finite index in $K$. By Proposition~\ref{core:relative-centralizer}, $x\in C_P(C_{P_0}(x)\cap K)=\{1\}$.
+
+Let $a=\sum_{g\in P_0} a_g u_g\in Z(L_\sigma(P_0))$ be its $L^2$-expansion. For every $h\in P_0$, $u_h u_g u_h^*\in\T u_{hgh^{-1}}$, so $u_h a u_h^*=a$ implies $|a_{hgh^{-1}}|=|a_g|$. Square-summability and ICC force $a_g=0$ for all $g\ne e$, so $Z(L_\sigma(P_0))=\C 1$. Since $P_0$ surjects onto a finite-index subgroup of the infinite group $Q$, $P_0$ is infinite and $L_\sigma(P_0)$ is a $\mathrm{II}_1$ factor.
+\end{proof}
+
+\begin{lemma}[Finite-coset induction]\label{core:induction}
+Let $L\le J$ have finite index $r$, and let $\sigma\in Z^2(J,\T)$. Every $\sigma|_{L^2}$-projective representation $\rho:L\to\U(B)$ in a unital $C^*$-algebra $B$ induces a $\sigma$-projective representation $A:J\to\U(M_r(B))$. In particular, existence of a projective representation in a tracial matrix ultraproduct passes from $L$ to $J$.
+\end{lemma}
+\begin{proof}
+Choose left coset representatives $t_1=e,t_2,\dots,t_r$ of $L$ in $J$, and write $g t_i=t_{j(g,i)}b(g,i)$ with $b(g,i)\in L$. Define the block monomial unitary $A(g)\in\U(M_r(B))$ by
+\begin{equation}\label{core:induction-formula}
+ A(g)_{j(g,i),\,i}:=\frac{\sigma(g,t_i)}{\sigma(t_{j(g,i)},b(g,i))}\,\rho(b(g,i)),
+\end{equation}
+with all other blocks zero; clearly $A(e)=I_r$. For $g,h\in J$, write $h t_i=t_j a$ and $g t_j=t_k b$ ($a,b\in L$), so $gh t_i=t_k ba$. The nonzero $(k,i)$-block of $A(g)A(h)$ carries $\rho(b)\rho(a)=\sigma(b,a)\rho(ba)$ multiplied by
+\[
+ \frac{\sigma(g,t_j)\sigma(h,t_i)\sigma(b,a)}{\sigma(t_k,b)\sigma(t_j,a)}
+ =\frac{\sigma(h,t_i)\sigma(g,t_j a)\sigma(b,a)}{\sigma(t_k,b)\sigma(t_k b,a)}
+ =\frac{\sigma(h,t_i)\sigma(g,h t_i)}{\sigma(t_k,ba)}
+ =\sigma(g,h)\frac{\sigma(gh,t_i)}{\sigma(t_k,ba)},
+\]
+applying the cocycle identity successively at $(g,t_j,a)$, $(t_k,b,a)$, and $(g,h,t_i)$. Thus $A(g)A(h)=\sigma(g,h)A(gh)$. Finally, $M_r\bigl(\prod_\omega M_{d_i}(\C)\bigr)\cong\prod_\omega M_{rd_i}(\C)$ trace-preservingly via $\|[x_{ab}]\|_2^2=r^{-1}\sum_{a,b}\|x_{ab}\|_2^2$.
+\end{proof}
+
+\begin{corollary}\label{core:restriction-obstruction}
+For every finite-index $P_0\le P$ and every $\lambda\in\T\setminus\{1\}$, $P_0$ admits no $\lambda^{c|_{P_0^2}}$-projective representation in a tracial matrix ultraproduct, and $L_{\lambda^{c|_{P_0^2}}}(P_0)$ is neither Connes embeddable nor QWEP.
+\end{corollary}
+\begin{proof}
+Immediate from Lemma~\ref{core:induction} and Theorem~\ref{core:primitive}(1).
+\end{proof}
+
+\begin{lemma}[Primitivity on every finite-index subgroup]\label{core:primitivity}
+For every finite-index $P_0\le P$, the pairing $H_2(P_0,\Z)\to\Z$, $h\mapsto\langle[c|_{P_0^2}],h\rangle$, is surjective.
+\end{lemma}
+\begin{proof}
+Put $c_0:=c|_{P_0^2}$ and $I:=\{\langle[c_0],h\rangle:h\in H_2(P_0,\Z)\}\le\Z$. If $I\ne\Z$, pick $\lambda\in\T\setminus\{1\}$ with $\lambda^a=1$ for all $a\in I$ (a primitive $d$-th root of unity if $I=d\Z$, $d\ge2$; any $\lambda\ne1$ if $I=0$). Since $\T$ is divisible, the universal coefficient theorem \cite[Section~3.1]{Hat02} identifies $H^2(P_0,\T)\xrightarrow{\sim}\Hom(H_2(P_0,\Z),\T)$, sending $[\lambda^{c_0}]$ to $h\mapsto\lambda^{\langle[c_0],h\rangle}=1$. Hence $\lambda^{c_0}(g,h)=b(g)b(h)b(gh)^{-1}$ for some $b:P_0\to\T$ ($b(e)=1$), a $1$-dimensional projective representation contradicting Corollary~\ref{core:restriction-obstruction}. Therefore $I=\Z$.
+\end{proof}
+
+
+\section{Central characters for arbitrary countable abelian kernels}\label{core:characters-section}
+
+\begin{theorem}[Thom's central-character criterion {\cite[Lemma~3.4]{Tho10}}]\label{core:central-character}
+Let $A$ be a countable discrete abelian group (written multiplicatively), $J$ a countable group, $c_0\in Z^2(J,A)$, and $E:=A\times_{c_0}J$.
+\begin{enumerate}
+\item $E$ is hyperlinear if and only if $L_{\chi\circ c_0}(J)$ is Connes embeddable for every character $\chi\in\widehat A=\Hom(A,\T)$.
+\item For $\sigma\in Z^2(J,\T)$, let $A_\sigma:=\langle\sigma(J\times J)\rangle\le\T$ (with the discrete topology). Then
+\[
+ L_\sigma(J)\text{ is Connes embeddable}
+ \quad\Longleftrightarrow\quad
+ A_\sigma\times_\sigma J\text{ is hyperlinear}.
+\]
+\item Every scalar twist $L_\sigma(J)$ is Connes embeddable if and only if every central extension of $J$ by a countable abelian group is hyperlinear.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Step 1: From $L_\sigma(J)$ to $A_\sigma\times_\sigma J$.}
+Suppose $M:=L_\sigma(J)$ is Connes embeddable. For $r\ge1$, $\rho_r:A_\sigma\times_\sigma J\to\U(M^{\overline\otimes r})$, $\rho_r(a,g):=a^r u_g^{\otimes r}$, is a homomorphism with trace $a^r\delta_{g,e}$. The equally weighted direct sum $\bigoplus_{r=1}^N\rho_r$ has trace $1$ at $(1,e)$, trace $0$ for $g\ne e$, and for $a\in A_\sigma\setminus\{1\}$ satisfies
+\[
+ \left|\frac{1}{N}\sum_{r=1}^N a^r\right|\le\frac{2}{N|1-a|}\xrightarrow[N\to\infty]{}0.
+\]
+By Lemma~\ref{core:trace-completion}(3), passing to an ultraproduct as $N\to\infty$ gives a regular-trace representation of $A_\sigma\times_\sigma J$, proving hyperlinearity.
+
+\emph{Step 2: From $E$ to $L_{\chi\circ c_0}(J)$.}
+Assume $E$ is hyperlinear, and set $z_a:=\lambda_E(a,e)$, $v_g:=\lambda_E(1,g)\in L(E)$, so $z_a\in Z(L(E))$ and $v_g v_h=z_{c_0(g,h)}v_{gh}$. Fourier transform identifies $(L(A),\tau_E|_{L(A)})\cong L^\infty(X,\mu)$ on the compact Pontryagin dual $X:=\widehat A$ with normalized Haar measure $\mu$, sending $z_a$ to $\eta\mapsto\eta(a)$.
+
+Fix $\chi\in X$ and enumerate $A=\{a_1,a_2,\dots\}$ (with repetition if $A$ is finite). Put
+\[
+ U_n:=\bigl\{\eta\in X:|\eta(a_j)-\chi(a_j)|<1/n\text{ for }1\le j\le n\bigr\},
+ \qquad p_n:=\mathbf{1}_{U_n}\in L(A).
+\]
+Since $U_n$ is nonempty and open in compact $X$, $t_n:=\tau_E(p_n)=\mu(U_n)>0$. By Lemma~\ref{core:trace-completion}(3), the normalized corners $(M_n,\tau_n):=(p_n L(E)p_n,t_n^{-1}\tau_E)$ are Connes embeddable. Since $|\eta(a)-\chi(a)|<1/n$ uniformly on $U_n$ for large $n$, $\|p_n(z_a-\chi(a)1)\|_{2,\tau_n}\to0$. Setting $w_{g,n}:=p_n v_g\in\U(M_n)$,
+\[
+ \|w_{g,n}w_{h,n}-\chi(c_0(g,h))w_{gh,n}\|_{2,\tau_n}
+ =\|p_n(z_{c_0(g,h)}-\chi(c_0(g,h))1)\|_{2,\tau_n}\longrightarrow0.
+\]
+Moreover, $\tau_E(z_a v_g)=0$ for all $a\in A$ and $g\ne e$; by $2$-norm density $\tau_E(f v_g)=0$ for all $f\in L(A)$, giving $\tau_n(w_{g,n})=\delta_{g,e}$. In $\prod_\omega(M_n,\tau_n)$, $w_g:=[w_{g,n}]$ satisfies $w_g w_h=\chi(c_0(g,h))w_{gh}$ and $\tau(w_g)=\delta_{g,e}$, so Lemma~\ref{core:trace-completion}(1),(3) embeds $L_{\chi\circ c_0}(J)$.
+
+\emph{Step 3: Averaging characters.}
+Conversely, assume every $L_{\chi\circ c_0}(J)$ is Connes embeddable. Each $\rho_\chi(a,g):=\chi(a)u_g\in\U(L_{\chi\circ c_0}(J))$ is a homomorphism with trace $\chi(a)\delta_{g,e}$. For $a\in A\setminus\{1\}$, divisibility of $\T$ gives $\eta_0\in X$ with $\eta_0(a)\ne1$, so Haar invariance forces $\int_X\eta(a)\,d\mu(\eta)=0$. For any finite $F\subset A\setminus\{1\}$ and $\varepsilon>0$, partitioning $X$ into finitely many measurable pieces on which each $\eta\mapsto\eta(a)$ ($a\in F$) oscillates by at most $\varepsilon/2$ and approximating the piece measures by rational weights $q_j\ge0$ ($\sum q_j=1$) yields sample characters $\chi_j$ with $|\sum_j q_j\chi_j(a)|<\varepsilon$ for all $a\in F$. The weighted direct sum of $\rho_{\chi_j}$ approximates the regular trace on $F$, and taking an ultraproduct over an exhaustion of $E$ gives hyperlinearity via Lemma~\ref{core:trace-completion}(3).
+
+This proves (1). Steps~1 and~2 applied to $A_\sigma$ (with inclusion character $\chi=\id$) give (2), and (3) follows immediately from (1) and (2).
+\end{proof}
+
+\begin{remark}[Comparison with Burton's extension]\label{core:burton-phases}
+Burton \cite{Burton2026} constructs a central exact sequence $1\to\Z\to\widetilde G_B\to G_B\to1$ with $\widetilde G_B$ residually finite and $G_B$ hyperlinear nonsofic. If $c_B\in Z^2(G_B,\Z)$ represents this extension, residual finiteness implies hyperlinearity of $\widetilde G_B$, so Theorem~\ref{core:central-character}(1) guarantees that $L_{\lambda^{c_B}}(G_B)$ is Connes embeddable for \emph{every} $\lambda\in\T$—directly contrasting with Theorem~\ref{core:primitive}, where every $\lambda\ne1$ is obstructed.
+\end{remark}
+
+
+\section{Residual primes, finite residuals, completions, and weak soficity}\label{core:residual-section}
+
+\begin{lemma}[Augmentation kernels]\label{core:augmentation}
+Let $\ell$ be a prime, let $G$ satisfy $\Res_\ell(G)=\{1\}$, and let $J\le\operatorname{GL}_m(\Z[G])^r$. Then the kernel $J_\ell:=\ker\bigl(J\to\operatorname{GL}_m(\F_\ell)^r\bigr)$ of coordinatewise augmentation modulo $\ell$ satisfies $\Res_\ell(J_\ell)=\{1\}$.
+\end{lemma}
+\begin{proof}
+Let $X\in J_\ell\setminus\{1\}$, and pick a nonzero entry $a=\sum_{g\in F}n_g g$ of some coordinate of $X-I$. Since $\Res_\ell(G)=\{1\}$, separating the finitely many ratios $gh^{-1}$ ($g\ne h$ in $F$) in finite $\ell$-groups and taking their product yields a homomorphism $G\to T$ into a finite $\ell$-group $T$ injective on $F$. Choose $k\ge1$ such that $\ell^k\nmid n_{g_0}$ for some $g_0\in F$; then $a$ survives in the finite ring $R:=(\Z/\ell^k\Z)[T]$.
+
+Set $J_R:=\ker(R\to\F_\ell)$. We show $J_R$ is nilpotent. First, the augmentation ideal $I:=\ker(\F_\ell[T]\to\F_\ell)$ is nilpotent by induction on $|T|$: if $T\ne1$, pick a central $z\in Z(T)$ of order $\ell$. Then $\ker(\F_\ell[T]\to\F_\ell[T/\langle z\rangle])=(z-1)\F_\ell[T]$ obeys $(z-1)^\ell=z^\ell-1=0$; by induction $I^b\subset(z-1)\F_\ell[T]$ for some $b\ge1$, whence $I^{b\ell}=0$. Since $J_R/\ell R\cong I$, there exists $b\ge1$ with $J_R^b\subset\ell R$, and hence $J_R^{bk}\subset\ell^k R=0$.
+
+Thus $M_m(J_R)^{bk}=0$, so $1+M_m(J_R)$ is a finite group (with inverse $(1+Y)^{-1}=\sum_{s=0}^{bk-1}(-Y)^s$) of order $|J_R|^{m^2}$. Because $|R|=\ell^{k|T|}$ and $|R/J_R|=\ell$, $|J_R|=\ell^{k|T|-1}$, making $(1+M_m(J_R))^r$ a finite $\ell$-group into which reduction maps $J_\ell$ without killing $X$.
+\end{proof}
+
+\begin{proposition}[Finite residuals and completions]\label{core:finite-residual}
+For every $n\ge2$, set $C_n:=(\Z/n\Z)\times\{e\}\le E_n$. Then
+\[
+ Z(E_n)=\Res_{\mathrm{fin}}(E_n)=C_n.
+\]
+Every finite-index subgroup $E_0\le E_n$ contains $C_n$ and satisfies $Z(E_0)=\Res_{\mathrm{fin}}(E_0)=C_n$. Putting $P_0:=E_0/C_n\le P$, the quotient maps induce isomorphisms
+\[
+ \widehat E_n\cong\widehat P,\qquad \widehat E_0\cong\widehat P_0,
+ \qquad
+ \widehat E_n^{(\ell)}\cong\widehat P^{(\ell)},\qquad \widehat E_0^{(\ell)}\cong\widehat P_0^{(\ell)}
+\]
+for every prime $\ell$.
+\end{proposition}
+\begin{proof}
+Let $z:=(1,e)$ generate $C_n$. Suppose $f:E_n\to F$ is a homomorphism to a finite group with $f(z)\ne1$. In the regular representation of $f(E_n)$, the central unitary $f(z)$ of order dividing $n$ has a nonzero eigenspace $W$ for some $n$-th root of unity $\lambda\ne1$. Since $f(z)$ is central, $W$ is $f(E_n)$-invariant, and the section $s(g):=(0,g)$ satisfies $s(g)s(h)=z^{c(g,h)}s(gh)$. Thus $g\mapsto f(s(g))|_W\in\U(W)$ is a finite-dimensional $\lambda^c$-projective representation of $P$; repeating it in a constant matrix ultraproduct contradicts Theorem~\ref{core:primitive}(1). Hence $C_n\subset\Res_{\mathrm{fin}}(E_n)$. Residual finiteness of $P=E_n/C_n$ gives the reverse inclusion, and Proposition~\ref{core:relative-centralizer} gives $Z(E_n)=C_n$.
+
+For any finite-index $E_0\le E_n$, its normal core in $E_n$ has finite index, hence contains $\Res_{\mathrm{fin}}(E_n)=C_n$. Taking normal cores in $E_n$ of finite-index normal subgroups of $E_0$ shows similarly that every finite quotient of $E_0$ kills $C_n$. Residual finiteness of $P_0=E_0/C_n\le P$ yields $\Res_{\mathrm{fin}}(E_0)=C_n$, and \eqref{core:extension-centers} gives $Z(E_0)=C_n$. Because every finite (resp.\ finite $\ell$-group) quotient of $E_n$ or $E_0$ factors uniquely through $P$ or $P_0$, their inverse systems of quotients coincide canonically, giving all completion isomorphisms.
+\end{proof}
+
+Following the approximation-radical framework of Arzhantseva--P\u{a}unescu \cite[Section~11.2]{AP17Linear}, we now identify the exact hyperlinear and sofic radicals of every finite-index subgroup of $E_n$.
+
+\begin{theorem}[Universal hyperlinear and sofic quotients]\label{core:universal-finite-quotient}
+Let $n\ge2$ and let $E_0\le E_n$ have finite index (including $E_0=E_n$). Set $P_0:=E_0/C_n\le P$. Every homomorphism from $E_0$ to a hyperlinear group kills $C_n$ and factors uniquely through $P_0$. Since $P_0$ is residually finite, $P_0$ is both the universal hyperlinear quotient and the universal sofic quotient of $E_0$:
+\[
+ C_n
+ =\bigcap_{\substack{f:E_0\to J\\ J\text{ hyperlinear}}}\ker f
+ =\bigcap_{\substack{f:E_0\to J\\ J\text{ sofic}}}\ker f.
+\]
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{core:finite-residual}, $C_n\le E_0$, so $s(g)=(0,g)\in E_0$ for all $g\in P_0$. Suppose $f:E_0\to J$ has hyperlinear target with $f(z)\ne1$ ($z=(1,e)$). Replacing $J$ by $f(E_0)$, embed $J\hookrightarrow\U(\mathcal M)$ in a tracial matrix ultraproduct $\mathcal M$, and write $\rho:E_0\to\U(\mathcal M)$ for the composite. Since $U:=\rho(z)$ satisfies $U^n=1$ and $U\ne1$, there is a nonzero spectral projection $p\in\{U\}''$ with $Up=\lambda p$ for some $n$-th root $\lambda\ne1$. Centrality of $z$ gives $p\in\rho(E_0)'$, so $v_g:=p\rho(s(g))\in\U(p\mathcal M p)$ obeys
+\[
+ v_g v_h=p\rho(z)^{c(g,h)}\rho(s(gh))=\lambda^{c(g,h)}v_{gh},
+ \qquad v_e=p.
+\]
+By Lemma~\ref{core:trace-completion}(3), $(p\mathcal M p,\tau(p)^{-1}\tau)$ is again a tracial matrix ultraproduct, contradicting Corollary~\ref{core:restriction-obstruction}. Hence $C_n\le\ker f$. Unique factorization follows from the quotient property, and residual finiteness makes $P_0$ sofic and hyperlinear (Lemma~\ref{core:approximation-implications}), separating all elements outside $C_n$.
+\end{proof}
+
+\begin{theorem}[Simultaneous residual-prime refinement]\label{core:residual-primes}
+For every finite set $\Sigma$ of primes (with $P_\varnothing:=P$), there exists a normal finite-index subgroup $P_\Sigma\le P$, independent of $n\ge2$, such that:
+\begin{enumerate}
+\item $P_\Sigma$ is finitely generated, $\Res_\ell(P_\Sigma)=\{1\}$ for every $\ell\in\Sigma$, and all finite-index subgroups of $P_\Sigma$ are centerless.
+\item For every $\lambda\in\T\setminus\{1\}$, $P_\Sigma$ admits no $\lambda^{c|_{P_\Sigma^2}}$-projective representation in a tracial matrix ultraproduct, and $L_{\lambda^{c|_{P_\Sigma^2}}}(P_\Sigma)$ is neither Connes embeddable nor QWEP.
+\item For every $n\ge2$, $E_{n,\Sigma}:=(\Z/n\Z)\times_{c\bmod n} P_\Sigma$ is finitely generated, nonhyperlinear, nonsofic, and non-LEF, with
+\[
+ Z(E_{n,\Sigma})=\Res_{\mathrm{fin}}(E_{n,\Sigma})=C_n,
+ \qquad
+ \Res_\ell(E_{n,\Sigma})=C_n\quad(\ell\in\Sigma).
+\]
+Every finite-index subgroup $E_0\le E_{n,\Sigma}$ contains $C_n$ and satisfies $Z(E_0)=\Res_{\mathrm{fin}}(E_0)=C_n$.
+\item Quotienting by $C_n$ induces isomorphisms $\widehat E_{n,\Sigma}\cong\widehat P_\Sigma$ and $\widehat E_{n,\Sigma}^{(\ell)}\cong\widehat P_\Sigma^{(\ell)}$ for every prime $\ell$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Embed $\Gamma\le\operatorname{GL}_3(\Z[G])\times\operatorname{GL}_5(\Z[G])\hookrightarrow\operatorname{GL}_8(\Z[G])$ block-diagonally, hence $P\hookrightarrow\operatorname{GL}_8(\Z[G])^2$. For each prime $\ell$, put
+\[
+ P_\ell:=\ker\bigl(P\longrightarrow\operatorname{GL}_8(\F_\ell)^2\bigr),
+ \qquad
+ P_\Sigma:=\bigcap_{\ell\in\Sigma} P_\ell
+ \quad(P_\varnothing:=P).
+\]
+By Proposition~\ref{core:rips} and Lemma~\ref{core:augmentation}, $\Res_\ell(P_\ell)=\{1\}$. Since $\Sigma$ is finite, $P_\Sigma\trianglelefteq P$ has finite index, is finitely generated by Schreier's lemma, and inherits $\Res_\ell(P_\Sigma)=\{1\}$ for all $\ell\in\Sigma$. Proposition~\ref{core:relative-centralizer} and Corollary~\ref{core:restriction-obstruction} give the remaining claims in (1) and (2).
+
+Since $[E_n:E_{n,\Sigma}]=[P:P_\Sigma]<\infty$, Proposition~\ref{core:finite-residual} gives all center, finite-residual, and completion assertions in (3) and (4); nonhyperlinearity (hence nonsoficity and non-LEF) follows from \eqref{core:finite-character-corner} for $E_{n,\Sigma}$. For $\ell\in\Sigma$, $C_n=\Res_{\mathrm{fin}}(E_{n,\Sigma})\subset\Res_\ell(E_{n,\Sigma})$, while $\Res_\ell(P_\Sigma)=\{1\}$ separates all elements outside $C_n$, yielding $\Res_\ell(E_{n,\Sigma})=C_n$.
+\end{proof}
+
+\begin{remark}
+Taking $n=p$ and $\Sigma=\{p\}$ produces a base $P_{\{p\}}\hookrightarrow\widehat P_{\{p\}}^{(p)}$ whose order-$p$ central extension $E_{p,\{p\}}$ is nonhyperlinear yet satisfies $\widehat E_{p,\{p\}}^{(p)}\cong\widehat P_{\{p\}}^{(p)}$: finite quotients fail to see precisely the central subgroup $C_p$ carrying the matrix-approximation obstruction.
+\end{remark}
+
+\begin{corollary}[Weak soficity of the extensions]\label{core:weak-sofic}
+Every $E_{n,\Sigma}$ in Theorem~\ref{core:residual-primes}, and every finite-index subgroup $E_0\le E_{n,\Sigma}$, is weakly sofic (approximable by finite groups equipped with arbitrary invariant length functions).
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{core:finite-residual}, $C_n\le E_0$, giving an exact sequence $1\to C_n\to E_0\to E_0/C_n\to1$ with finite (hence weakly sofic) kernel $C_n$ and residually finite quotient $E_0/C_n\le P$. Glebsky's theorem \cite[Theorem~1.1]{Gle23} implies that $E_0$ is weakly sofic.
+\end{proof}
+
+\begin{proof}[Completion of the proofs of Theorems~\ref{main:phase}--\ref{main:mechanism}]
+Theorem~\ref{main:phase} combines Theorem~\ref{core:primitive}, Corollaries~\ref{core:restriction-obstruction} and~\ref{core:icc}, and Lemma~\ref{core:primitivity}. Theorem~\ref{main:extensions} combines Theorem~\ref{core:residual-primes} and Corollary~\ref{core:weak-sofic} with Proposition~\ref{core:finite-residual} and Theorem~\ref{core:universal-finite-quotient}. Theorem~\ref{main:mechanism} is Theorem~\ref{core:kazhdan-obstruction}.
+\end{proof}
+
+
+
+
+\begin{thebibliography}{99}
+
+\bibitem{ALT26}
+V. Alekseev, J. Liu and A. Thom,
+\emph{Spectral gap, internality of relative commutants, and non-hyperlinear groups},
+preprint, 2026, \href{https://arxiv.org/abs/2609.37761v2}{arXiv:2609.37761v2}.
+
+\bibitem{AT24}
+V.~Alekseev and A.~Thom,
+\emph{On non-isomorphic universal sofic groups},
+preprint, 2024, revised 2026,
+\href{https://arxiv.org/abs/2406.06741v4}{arXiv:2406.06741v4}.
+
+\bibitem{ATCentralizers26}
+V.~Alekseev and A.~Thom,
+\emph{Centralizers of sofic approximations of Kazhdan groups},
+preprint, 2026,
+\href{https://arxiv.org/abs/2608.05362v1}{arXiv:2608.05362v1}.
+
+\bibitem{AT2026}
+V.~Alekseev and A.~Thom,
+\emph{The metric theory of tracial matrix algebras does not converge},
+preprint, 2026.
+\href{https://arxiv.org/abs/2611.22822}{arXiv:2611.22822}.
+
+\bibitem{ATQuotients25}
+V.~Alekseev and A.~Thom,
+\emph{Remarks on approximability and stability for groups},
+preprint, 2025,
+\href{https://arxiv.org/abs/2512.15494v1}{arXiv:2512.15494v1}.
+
+\bibitem{AP}
+C. Anantharaman and S. Popa,
+\emph{An introduction to $\mathrm{II}_1$ factors}, online monograph,
+\url{https://www.math.ucla.edu/~popa/Books/IIun.pdf}.
+
+\bibitem{ABFG19}
+G.~Arzhantseva, F.~Berlai, M.~Finn-Sell and L.~Glebsky,
+\emph{Unrestricted wreath products and sofic groups},
+Internat. J. Algebra Comput. \textbf{29} (2019), no.~2, 343--355.
+\href{https://doi.org/10.1142/S021819671950005X}{doi:10.1142/S021819671950005X}.
+\href{https://arxiv.org/abs/1802.04688}{arXiv:1802.04688}.
+
+\bibitem{AG20}
+G.~Arzhantseva and \'S.~R.~Gal,
+\emph{On approximation properties of semidirect products of groups},
+Ann. Math. Blaise Pascal \textbf{27} (2020), no.~1, 125--130.
+\href{https://doi.org/10.5802/ambp.386}{doi:10.5802/ambp.386}.
+\href{https://arxiv.org/abs/1312.7682}{arXiv:1312.7682}.
+
+\bibitem{AP15Commuting}
+G.~Arzhantseva and L.~P\u{a}unescu,
+\emph{Almost commuting permutations are near commuting permutations},
+J. Funct. Anal. \textbf{269} (2015), no.~3, 745--757.
+\href{https://doi.org/10.1016/j.jfa.2015.02.013}{doi:10.1016/j.jfa.2015.02.013}.
+\href{https://arxiv.org/abs/1410.2626}{arXiv:1410.2626}.
+
+\bibitem{AP18Constraints}
+G.~Arzhantseva and L.~P\u{a}unescu,
+\emph{Constraint metric approximations and equations in groups},
+J. Algebra \textbf{516} (2018), 329--351.
+\href{https://doi.org/10.1016/j.jalgebra.2018.09.007}{doi:10.1016/j.jalgebra.2018.09.007}.
+\href{https://arxiv.org/abs/1708.00691}{arXiv:1708.00691}.
+
+\bibitem{AP17Linear}
+G.~Arzhantseva and L.~P\u{a}unescu,
+\emph{Linear sofic groups and algebras},
+Trans. Amer. Math. Soc. \textbf{369} (2017), no.~4, 2285--2310.
+\href{https://doi.org/10.1090/tran/6706}{doi:10.1090/tran/6706}.
+\href{https://arxiv.org/abs/1212.6780}{arXiv:1212.6780}.
+
+\bibitem{Bri20}
+M. R. Bridson,
+\emph{The homology of groups, profinite completions, and echoes of Gilbert Baumslag},
+in \emph{Elementary Theory of Groups and Group Rings, and Related Topics},
+De Gruyter, 2020, pp. 11--28,
+\href{https://doi.org/10.1515/9783110638387-003}{doi:10.1515/9783110638387-003};
+\href{https://arxiv.org/abs/1907.08072}{arXiv:1907.08072}.
+
+\bibitem{BR15}
+M. R. Bridson and A. W. Reid,
+\emph{Nilpotent completions of groups, Grothendieck pairs, and four problems of Baumslag},
+Int. Math. Res. Not. IMRN \textbf{2015} (2015), no. 8, 2111--2140,
+\href{https://doi.org/10.1093/imrn/rnt353}{doi:10.1093/imrn/rnt353};
+\href{https://arxiv.org/abs/1211.0493}{arXiv:1211.0493}.
+
+\bibitem{Bri10}
+M. G. Brin,
+\emph{On the baker's map and the simplicity of the higher dimensional Thompson groups $nV$},
+Publ. Mat. \textbf{54} (2010), no. 2, 433--439,
+\href{https://doi.org/10.5565/PUBLMAT_54210_07}{doi:10.5565/PUBLMAT\_54210\_07};
+\href{https://arxiv.org/abs/0904.2624}{arXiv:0904.2624}.
+
+\bibitem{Burton2026}
+P.~Burton,
+\emph{A countable group that is hyperlinear and not sofic},
+Hexagon preprint 2611.01103v1, 25 November 2026.
+\url{https://hexagonmath.org/pdf/2611.01103v1}.
+
+\bibitem{DennisTrace2024}
+J.~A.~Campbell, J.~A.~Lind, C.~Malkiewich, K.~Ponto and I.~Zakharevich,
+\emph{Spectral Waldhausen categories, the $S_\bullet$-construction,
+and the Dennis trace},
+Graduate J. Math. \textbf{9} (2024), no.~2, 27--60.
+\url{https://gradmath.org/wp-content/uploads/2025/01/GJM2024-Campbell-et-al.pdf}.
+
+\bibitem{CdS15}
+M.~Caspers and M.~de la Salle,
+\emph{Schur and Fourier multipliers of an amenable group acting on
+non-commutative $L^p$-spaces},
+Trans. Amer. Math. Soc. \textbf{367} (2015), no.~10, 6997--7013,
+\href{https://doi.org/10.1090/S0002-9947-2015-06281-3}{doi:10.1090/S0002-9947-2015-06281-3}.
+
+\bibitem{CF26}
+S.~Chakraborty and F.~Flores,
+\emph{Connes-embeddability and twisted group von Neumann algebras},
+preprint, 2026, \href{https://arxiv.org/abs/2609.40246}{arXiv:2609.40246v1}.
+
+\bibitem{CDL2024}
+M.~Chapman, Y.~Dikstein and A.~Lubotzky,
+\emph{Conditional non-soficity of $p$-adic Deligne extensions:
+on a theorem of Gohla and Thom}, preprint, 2024.
+\href{https://arxiv.org/abs/2410.02913v2}{arXiv:2410.02913v2}.
+
+\bibitem{CXY13}
+Z.~Chen, Q.~Xu and Z.~Yin,
+\emph{Harmonic analysis on quantum tori},
+Comm. Math. Phys. \textbf{322} (2013), no.~3, 755--805.
+\href{https://doi.org/10.1007/s00220-013-1745-7}{doi:10.1007/s00220-013-1745-7}.
+\href{https://arxiv.org/abs/1206.3358}{arXiv:1206.3358}.
+
+\bibitem{Con76}
+A.~Connes,
+\emph{Classification of injective factors. Cases $\mathrm{II}_1$,
+$\mathrm{II}_\infty$, $\mathrm{III}_\lambda$, $\lambda\ne1$},
+Ann. of Math. (2) \textbf{104} (1976), no.~1, 73--115.
+\url{https://annals.math.princeton.edu/1976/104-1/p04}.
+
+\bibitem{DCGLT20}
+M. De Chiffre, L. Glebsky, A. Lubotzky and A. Thom,
+\emph{Stability, cohomology vanishing, and nonapproximable groups},
+Forum Math. Sigma \textbf{8} (2020), e18.
+\href{https://arxiv.org/abs/1711.10238}{arXiv:1711.10238}.
+\href{https://doi.org/10.1017/fms.2020.5}{doi:10.1017/fms.2020.5}.
+
+\bibitem{Del78}
+P. Deligne,
+\emph{Extensions centrales non r\'esiduellement finies de groupes arithm\'etiques},
+C. R. Acad. Sci. Paris S\'er. A--B \textbf{287} (1978), no.~4, A203--A208.
+\url{https://publications.ias.edu/sites/default/files/35_ExtensionsCentrales.pdf}.
+
+\bibitem{Dog23}
+A. Dogon,
+\emph{Flexible Hilbert--Schmidt stability versus hyperlinearity for property (T) groups},
+Math. Z. \textbf{305} (2023), no. 4, article 58,
+\href{https://doi.org/10.1007/s00209-023-03387-3}{doi:10.1007/s00209-023-03387-3};
+\href{https://arxiv.org/abs/2211.10492v3}{arXiv:2211.10492v3}.
+
+\bibitem{DV26}
+A. Dogon and I. Vigdorovich,
+\emph{Hyperlinearity, stability and asymptotic spectral gap of higher rank lattices},
+preprint, 2025, version 2 revised 23 June 2026.
+\href{https://arxiv.org/abs/2506.20843v2}{arXiv:2506.20843v2}.
+
+\bibitem{ES05}
+G.~Elek and E.~Szab\'o,
+\emph{Hyperlinearity, essentially free actions and $L^2$-invariants.
+The sofic property},
+Math. Ann. \textbf{332} (2005), no.~2, 421--441.
+\href{https://doi.org/10.1007/s00208-005-0640-8}{doi:10.1007/s00208-005-0640-8}.
+\href{https://arxiv.org/abs/math/0408400}{arXiv:math/0408400}.
+
+\bibitem{EJZ10}
+M. Ershov and A. Jaikin-Zapirain,
+\emph{Property (T) for noncommutative universal lattices},
+Invent. Math. \textbf{179} (2010), no. 2, 303--347,
+\href{https://doi.org/10.1007/s00222-009-0218-2}{doi:10.1007/s00222-009-0218-2};
+\href{https://arxiv.org/abs/0809.4095}{arXiv:0809.4095}.
+
+\bibitem{FMW13}
+M. G. Fluch, M. Marschler, S. Witzel and M. C. B. Zaremsky,
+\emph{The Brin--Thompson groups $sV$ are of type $F_\infty$},
+Pacific J. Math. \textbf{266} (2013), no. 2, 283--295,
+\href{https://doi.org/10.2140/pjm.2013.266.283}{doi:10.2140/pjm.2013.266.283};
+\href{https://arxiv.org/abs/1207.4832}{arXiv:1207.4832}.
+
+\bibitem{Gle23}
+L.~Glebsky,
+\emph{Extensions of a residually finite group by a weakly sofic group
+are weakly sofic},
+Rev. Mat. Iberoam. \textbf{39} (2023), no.~3, 1097--1104.
+\href{https://doi.org/10.4171/RMI/1368}{doi:10.4171/RMI/1368}.
+
+\bibitem{GohlaThom2024}
+L.~Gohla and A.~Thom,
+\emph{High-dimensional expansion and soficity of groups},
+preprint, 2024.
+\href{https://arxiv.org/abs/2403.09582v2}{arXiv:2403.09582v2}.
+
+\bibitem{GP18}
+A.~M.~Gonz\'alez-P\'erez,
+\emph{Crossed-product extensions of $L_p$-bounds for amenable actions},
+J. Funct. Anal. \textbf{274} (2018), no.~10, 2846--2883,
+\href{https://doi.org/10.1016/j.jfa.2018.02.017}{doi:10.1016/j.jfa.2018.02.017}.
+
+\bibitem{Gro99}
+M.~Gromov,
+\emph{Endomorphisms of symbolic algebraic varieties},
+J. Eur. Math. Soc. \textbf{1} (1999), no.~2, 109--197.
+\href{https://doi.org/10.1007/PL00011162}{doi:10.1007/PL00011162}.
+
+\bibitem{Hat02}
+A. Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002,
+\url{https://pi.math.cornell.edu/~hatcher/AT/ATpage.html}.
+
+\bibitem{HR17}
+D.~F.~Holt and S.~Rees,
+\emph{Some closure results for $\mathcal C$-approximable groups},
+Pacific J. Math. \textbf{287} (2017), no.~2, 393--409.
+\href{https://doi.org/10.2140/pjm.2017.287.393}{doi:10.2140/pjm.2017.287.393}.
+\href{https://arxiv.org/abs/1601.01836}{arXiv:1601.01836}.
+
+\bibitem{JNVWY20}
+Z.~Ji, A.~Natarajan, T.~Vidick, J.~Wright and H.~Yuen,
+\emph{MIP$^*$=RE}, preprint, 2020, revised 2026.
+\href{https://arxiv.org/abs/2001.04383v4}{arXiv:2001.04383v4}.
+
+\bibitem{Kir93}
+E.~Kirchberg,
+\emph{On non-semisplit extensions, tensor products and exactness of group
+$C^*$-algebras},
+Invent. Math. \textbf{112} (1993), 449--489.
+\href{https://doi.org/10.1007/BF01232444}{doi:10.1007/BF01232444}.
+
+\bibitem{Kun16}
+G.~Kun,
+\emph{On sofic approximations of property~$(T)$ groups},
+preprint, 2016, revised 2019,
+\href{https://arxiv.org/abs/1606.04471v5}{arXiv:1606.04471v5}.
+
+\bibitem{KunThom19}
+G.~Kun and A.~Thom,
+\emph{Inapproximability of actions and Kazhdan's property~$(T)$},
+preprint, 2019, revised 2026,
+\href{https://arxiv.org/abs/1901.03963v3}{arXiv:1901.03963v3}.
+
+\bibitem{KunThom26}
+G.~Kun and A.~Thom,
+\emph{Nonsofic wreath products of residually finite groups},
+preprint, 2026,
+\href{https://arxiv.org/abs/2608.06222v3}{arXiv:2608.06222v3}.
+
+\bibitem{Li25}
+X. Li,
+\emph{Ample groupoids, topological full groups, algebraic $K$-theory spectra and infinite loop spaces},
+Forum Math. Pi \textbf{13} (2025), e9,
+\href{https://doi.org/10.1017/fmp.2024.31}{doi:10.1017/fmp.2024.31};
+\href{https://arxiv.org/abs/2209.08087}{arXiv:2209.08087}.
+
+\bibitem{Loday98}
+J.-L.~Loday,
+\emph{Cyclic Homology}, second edition,
+Grundlehren Math. Wiss.~301, Springer, Berlin, 1998.
+\href{https://doi.org/10.1007/978-3-662-11389-9}{doi:10.1007/978-3-662-11389-9}.
+
+\bibitem{Min21}
+A. Minasyan,
+\emph{Some examples of invariably generated groups},
+Israel J. Math. \textbf{245} (2021), no. 1, 231--257,
+\href{https://doi.org/10.1007/s11856-021-2211-4}{doi:10.1007/s11856-021-2211-4};
+\href{https://arxiv.org/abs/2006.02727}{arXiv:2006.02727}.
+
+\bibitem{NR11}
+S.~Neuwirth and \'E.~Ricard,
+\emph{Transfer of Fourier multipliers into Schur multipliers and
+sumsets in a discrete group},
+Canad. J. Math. \textbf{63} (2011), no.~5, 1161--1187,
+\href{https://doi.org/10.4153/CJM-2011-053-9}{doi:10.4153/CJM-2011-053-9}.
+
+\bibitem{Oza04}
+N. Ozawa,
+\emph{About the QWEP conjecture},
+Int. J. Math. \textbf{15} (2004), 501--530,
+\href{https://doi.org/10.1142/S0129167X04002417}{doi:10.1142/S0129167X04002417};
+\href{https://arxiv.org/abs/math/0306067}{arXiv:math/0306067}.
+
+\bibitem{Popa2014}
+S.~Popa,
+\emph{Independence properties in subalgebras of ultraproduct
+$\mathrm{II}_1$ factors},
+J. Funct. Anal. \textbf{266} (2014), 5818--5846.
+\href{https://doi.org/10.1016/j.jfa.2014.02.004}{doi:10.1016/j.jfa.2014.02.004};
+\href{https://arxiv.org/abs/1308.3982v3}{arXiv:1308.3982v3}.
+
+\bibitem{PSS2004}
+S.~Popa, A.~M.~Sinclair and R.~R.~Smith,
+\emph{Perturbations of subalgebras of type $\mathrm{II}_1$ factors},
+J. Funct. Anal. \textbf{213} (2004), no.~2, 346--379.
+\href{https://doi.org/10.1016/j.jfa.2004.01.010}{doi:10.1016/j.jfa.2004.01.010}.
+The corrected author manuscript is available at
+\url{https://people.tamu.edu/~rrsmith/papers/corrected_perturbations.pdf}.
+
+\bibitem{Rad08}
+F.~R\u{a}dulescu,
+\emph{The von Neumann algebra of the non-residually finite Baumslag group
+$\langle a,b\mid ab^3a^{-1}=b^2\rangle$ embeds into $R^\omega$},
+in \emph{Hot Topics in Operator Theory}, Theta Ser. Adv. Math.~9,
+Theta, Bucharest, 2008, 173--185.
+\url{https://art.torvergata.it/handle/2108/27165}.
+
+\bibitem{FFSS26}
+R. Sauer and E. Schesler, with an appendix by F. Fournier-Facio,
+\emph{Higher Brin--Thompson groups are Kazhdan},
+preprint, 2026, \href{https://arxiv.org/abs/2610.09524v2}{arXiv:2610.09524v2}.
+
+\bibitem{Tho10}
+A. Thom,
+\emph{Examples of hyperlinear groups without factorization property},
+Groups Geom. Dyn. \textbf{4} (2010), no. 1, 195--208,
+\href{https://doi.org/10.4171/GGD/80}{doi:10.4171/GGD/80};
+\href{https://arxiv.org/abs/0810.2180}{arXiv:0810.2180}.
+
+\bibitem{ThomConditional26}
+A.~Thom,
+\emph{A conditional construction of a nonhyperlinear group and the centralizer
+problem}, preprint, 2026,
+\href{https://arxiv.org/abs/2609.27795v1}{arXiv:2609.27795v1}.
+
+\bibitem{Toi13}
+E. Toinet,
+\emph{Conjugacy $p$-separability of right-angled Artin groups and applications},
+Groups Geom. Dyn. \textbf{7} (2013), no. 3, 751--790,
+\href{https://doi.org/10.4171/GGD/205}{doi:10.4171/GGD/205};
+\href{https://arxiv.org/abs/1009.3859}{arXiv:1009.3859}.
+
+\bibitem{Wei00}
+B.~Weiss,
+\emph{Sofic groups and dynamical systems},
+Sankhy\=a Ser. A \textbf{62} (2000), no.~3, 350--359.
+
+\bibitem{Wise03}
+D.~T.~Wise,
+\emph{A residually finite version of Rips's construction},
+Bull. London Math. Soc. \textbf{35} (2003), no.~1, 23--29.
+\href{https://doi.org/10.1112/S0024609302001406}{doi:10.1112/S0024609302001406}.
+
+\bibitem{XXZ}
+X.~Xiong, Q.~Xu and K.~Zeng,
+\emph{Harmonic analysis on twisted crossed products},
+work in preparation; cited in \cite{Zeng26}.
+
+\bibitem{ZengChapter26}
+K.~Zeng,
+\emph{Harmonic Analysis on Twisted Crossed Products},
+in M.~Ruzhansky and K.~Van Bockstal (eds.),
+\emph{Ghent Analysis and PDE Seminar: Extended Abstracts 2023/2024},
+Trends in Mathematics, Research Perspectives Ghent Analysis and PDE
+Center~18, Birkh\"auser, Cham, 2026, 107--116,
+\href{https://doi.org/10.1007/978-3-032-19532-6_14}{doi:10.1007/978-3-032-19532-6\_14}.
+
+\bibitem{Zeng26}
+K.~Zeng,
+\emph{QWEP stability under twisted crossed products},
+preprint, 2026,
+\href{https://arxiv.org/abs/2610.03424}{arXiv:2610.03424v2}.
+
+\bibitem{ZengThesis23}
+K.~Zeng,
+\emph{Some problems in harmonic analysis on twisted crossed products},
+doctoral thesis, Universit\'e de Bourgogne Franche-Comt\'e, 2023,
+\href{https://theses.fr/2023UBFCD048}{2023UBFCD048}.
+
+\end{thebibliography}
+
+\end{document}
