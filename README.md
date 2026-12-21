@@ -5,6 +5,11 @@ this github project records my working notes for the problems of central extensi
 
 This repository contains the LaTeX source of a working manuscript on cohomological obstructions to matrix approximation. The paper constructs finitely generated groups that are not hyperlinear, although they are central extensions of residually finite groups by finite cyclic groups. The construction includes a central kernel of order two.
 
+## Related manuscripts
+
+- Volume I: [Central Extensions and Matrix Approximation](https://github.com/mathchuang666-creator/central-extensions-matrix-approximation)
+- Volume II: [Matrix Approximations of Higher-Rank Deligne Extensions](https://github.com/mathchuang666-creator/higher-rank-deligne-extensions)
+
 ## Main results
 
 - **One integral cocycle obstructs all nontrivial scalar twists.** The manuscript constructs a finitely generated, perfect, residually finite group $P$ and a primitive integral $2$-cocycle $c$. For every finite-index subgroup $P_0\leq P$ and every $\lambda\in\mathbb T\setminus\{1\}$, the restriction of $\lambda^c$ to $P_0$ admits no projective unitary representation in a tracial matrix ultraproduct. No injectivity or prescribed trace is assumed.
