@@ -2,6 +2,7 @@
 this github project records my working notes for the problems of central extension of hyperlinear/sofic groups, working in progress
 # Nonhyperlinear Finite Central Extensions of Residually Finite Groups
 **Author:** Kai Zeng (曾凯)
+email:mathchuang666@gmail.com
 
 This repository contains the LaTeX source of a working manuscript on cohomological obstructions to matrix approximation. The paper constructs finitely generated groups that are not hyperlinear, although they are central extensions of residually finite groups by finite cyclic groups. The construction includes a central kernel of order two.
 
